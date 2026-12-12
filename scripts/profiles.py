@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manage independent, versioned author profiles in personal-writing. Python 3.9+."""
+"""Maintain the shared shared baseline; use update.py for local personal learning. Python 3.9+."""
 import argparse
 import copy
 import json
@@ -122,7 +122,7 @@ def write(p, old=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("list","check","show","new","apply"):
+    for name in ("list","check","show","new","apply","baseline-update"):
         s = subs.add_parser(name)
         if name in ("show","new","apply"):
             s.add_argument("author")
@@ -131,7 +131,9 @@ def main():
         if name == "show":
             s.add_argument("--genre", choices=sorted(GENRES))
             s.add_argument("--all-states", action="store_true")
-        if name == "apply":
+        if name == "baseline-update":
+            s.set_defaults(author="shared")
+        if name in ("apply", "baseline-update"):
             s.add_argument("--input", default="-", help="JSON patch file or stdin")
             s.add_argument("--write", action="store_true", help="Save after preview")
     args = parser.parse_args()
@@ -146,7 +148,7 @@ def main():
         print("Created", args.author, "revision 1")
         return
     p = get(args.author)
-    if args.cmd == "apply":
+    if args.cmd in ("apply", "baseline-update"):
         change = loads(sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf-8"))
         q = revise(p, change)
         print(json.dumps({"author":args.author,"revision":q["revision"],
