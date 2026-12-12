@@ -1,0 +1,8 @@
+interface:
+  display_name: "personal-writing"
+  short_description: "按作者风格梳理论文故事、起草和润色管理类、管理算法交叉类与算法类论文"
+  default_prompt: "请使用 $personal-writing，结合全文和我的写作风格修改这段论文，保留原有证据、术语、公式与引文。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true
