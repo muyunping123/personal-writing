@@ -1,0 +1,18 @@
+{
+  "id": "shared",
+  "version": "2.0.0",
+  "files": [
+    "SKILL.md",
+    "references/author-shared.json",
+    "references/management.md",
+    "references/hybrid.md",
+    "references/algorithm.md",
+    "references/craft.md",
+    "references/shared-workbench.md",
+    "references/shared-sources.md",
+    "references/update.md",
+    "references/codex-intake.md",
+    "references/baseline-maintenance.md",
+    "prompts/update-starter.md"
+  ]
+}
