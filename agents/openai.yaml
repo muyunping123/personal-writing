@@ -1,8 +1,8 @@
 interface:
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
-  display_name: personal-writing
-  short_description: 基于 shared 写作基线撰写三类论文，并从本地修改记录更新个人风格
-  default_prompt: 请使用 $personal-writing，结合 shared 基线与当前个人偏好修改这段论文；需要学习新习惯时执行 update。
+  display_name: "personal-writing"
+  short_description: "用通用写作基线组织三类论文，并从本地修改记录持续更新个人风格"
+  default_prompt: "请使用 $personal-writing，结合通用写作习惯、论文类别与当前个人偏好撰写或修改正文；学习长期习惯时执行 update。"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
 policy:
   allow_implicit_invocation: true
