@@ -1,49 +1,58 @@
 ---
 name: personal-writing
-description: "Personalized academic writing in Chinese and English for management, management–algorithm design science, and algorithm papers. Use for 论文初稿撰写、研究故事梳理、研究动机与逻辑过渡、逐段润色、英文改写、LaTeX 论文、管理启示、附录证明、按我的风格写，以及执行 update 从指定本地 AI 写作修改记录学习个人习惯，或 baseline-update 完善 shared 共享基线。Inherit the evolving shared baseline and layer each user's own preferences separately. Skip general copywriting, CVs and unrelated technical work."
+description: "Personalized academic drafting and revision in Chinese and English for management, management–algorithm design science, and algorithm papers. Use for 论文初稿、研究故事梳理、引言与综述、逻辑过渡、英文润色、LaTeX、符号表、理论与实验解释、管理启示、按我的风格写，以及 update 从指定本地 AI 写作修改记录学习个人习惯，或 baseline-update 完善共享写作基线。Combine common drafting habits, genre-specific guidance and independent personal preferences. Skip unrelated copywriting and technical work."
 ---
 
 # personal-writing
 
-将 shared 的全部写作知识作为可持续演进的 baseline。每位使用者在其上学习自己的差异，形成独立、可更新的个人风格。继承写法不继承作者身份、稿件事实或他人的接受记录。保持可直接用于论文的正文。
+采用匿名、持续演进的共享 baseline，叠加当前使用者独立维护的个人偏好。默认交付可直接使用的论文正文。共享内容只保留可迁移的写法；人名、机构、私有项目名、论文题名、来源文件名、独有方法缩写和可反查的原句不进入分发包。
 
-## 1. 先确定操作
+## 1. 确定操作
 
-| 模式 | 触发与作用 |
+| 模式 | 作用与入口 |
 |---|---|
-| 写作 | 故事、初稿、局部润色、结构诊断、投稿适配、证明或实验修订。读取 baseline 与当前个人配置；不自动持久学习。 |
-| `update` | 使用者要求学习本地 AI 写作记录、记住长期偏好、更新个人风格或完善自己的学习提示词。读 [个人 update](references/update.md) 和 [本地材料归因](references/codex-intake.md)，仅修改其本地个人数据。 |
-| `baseline-update` | shared 维护者明确补充共享写作知识或完善技能功能。读 [baseline 维护](references/baseline-maintenance.md)，更新技能内的 baseline 和版本。已经明确的维护意图可沿用。 |
+| 写作 | 组织研究故事、撰写初稿、润色或修订。使用 baseline 与个人层，本次改稿不自动持久学习。 |
+| `update` | 从使用者指定的本地写作记录学习其个人习惯。读 [个人更新](references/update.md) 和 [材料归因](references/codex-intake.md)，仅写个人数据目录。 |
+| `baseline-update` | 维护者补充共享知识或修改技能功能。读 [共享维护](references/baseline-maintenance.md)，更新 baseline 内容与版本。 |
 
-明确的 `update` 始终指个人模式；维护者也可用独立测试档案试用。不要仅凭姓名、论文署名或 Git 作者判断有权修改共享 baseline。普通“改这段”及一次性偏好仅作用于本稿。连续对话只贴新段落时沿用上次要求直接修改。用户同时要求改稿和持久学习时两项都完成。
+明确的 `update` 始终走个人路径。持续沿用会话中已经明确的维护意图。作者署名、账户名或档案代号不能代替维护请求。普通“改这段”直接改稿；连续对话只贴新段落时沿用上次要求；同时要求改稿和长期学习时完成两项工作。
 
-## 2. 加载 baseline 与当前个人配置
+## 2. 加载通用层、体裁层与个人层
 
-1. 在技能根目录运行 `python3 scripts/update.py show --genre hybrid`，按本稿替换体裁。显式选择某人的配置时用 `show lin --genre hybrid`；用 `list` 查看已建立的配置，`use lin` 切换当前使用者。没有个人配置时直接使用完整 baseline，不虚构“已学会你的风格”。
-2. baseline 位于技能目录；个人配置默认位于 `~/.personal-writing/users/<代号>/`，或 `PERSONAL_WRITING_HOME` 指定的目录。脚本仅负责验证、合成和保存，不会自行读取任何 AI 应用历史。无执行环境时按 [个人 update](references/update.md) 的同等规则读文件并说明尚未保存的部分。
-3. 采用当前任务明确要求，其次是适用范围内已生效的个人偏好，再是 baseline。科学事实、证据强度、数值、引文和身份归属不作为风格选项被覆盖。只应用 `active` 规则；`candidate` 不影响正文。个人替代规则只在对应体裁生效，停用后恢复该范围的 baseline 默认值。
-4. 出现 baseline 变更提示时读 `status` 并核对受影响项。新增 baseline 默认值可继续继承；个人规则和自定义提示词保留。对应规则变更、停用或移除时按 [个人 update](references/update.md) 处理，不静默删除个人选择，也不将冲突写法机械合并。
+1. 在技能根目录运行 `python3 scripts/update.py show --genre hybrid`，按本稿替换体裁；显式选人可用 `show writer --genre hybrid`，查看与切换用 `list`、`use writer`。无个人档案时直接采用 baseline。
+2. 每次写稿先读 [通用写作习惯](references/craft.md)，再读下表对应体裁。共用的研究故事、句段组织和语言规则统一放在通用层；体裁指南负责各自的论证任务。
+3. 采用当前任务明确要求，其次为该范围已生效的个人规则，再为 baseline 默认值。只应用 `active`；保留 `candidate` 供后续学习。事实、数值、引文、定理和作者归属按实际材料处理。
+4. 出现 baseline 变化时用 `status` 查看受影响项，按 [个人更新](references/update.md) 处理；个人规则和自定义提示词继续保留。
 
-## 3. 按主要贡献选择论文主线
+| 类型 | 论文主线 | 指南 |
+|---|---|---|
+| 管理类 `management` | 决策问题、理论机制、关系或策略、组织行动 | [管理类](references/management.md) |
+| 管理算法交叉类 `hybrid` | 管理约束、所需能力、设计机制、理论解释、决策价值 | [交叉类](references/hybrid.md) |
+| 算法类 `algorithm` | 形式化问题、方法瓶颈、算法设计、性质与实验 | [算法类](references/algorithm.md) |
 
-| 类型 | 主要问题和阅读入口 |
-|---|---|
-| 管理类 `management` | 哪项组织选择或理论解释在什么条件下成立？读 [管理写作](references/management.md)，按实证、解析决策或案例分流。 |
-| 管理算法交叉类 `hybrid` | 哪种决策约束要求新的计算能力，证据如何支持采用？读 [设计科学写作](references/hybrid.md)。 |
-| 算法类 `algorithm` | 哪条方法假设失效，何种设计或理论性质改进了它？读 [算法写作](references/algorithm.md)。 |
+按主要贡献选择整篇主线，用户指定优先；必要时补读相邻体裁。算法模块类型另在算法指南中按任务选读，不能把某篇模型固定成通用模板。
 
-用户指定优先。否则按研究问题和核心贡献判断，不按期刊、应用场景或是否有公式分类。混合稿选择一条整篇主线，必要时补读相邻类型的小节。不确定时先按证据最充分的主线写，避免机械追问。
+## 3. 所有初稿共同执行的写作习惯
 
-写稿、重组论证或润色时参阅 [段落与语言](references/craft.md)。需要具体范例时读 [shared 过渡与改写示例](references/shared-workbench.md) 和 [样本与适用边界](references/shared-sources.md)：任何使用者均可借鉴，个人偏好可在相同范围内调整其默认表达；不将范例中的研究对象、方法和结果移入当前论文。全部 baseline 内容及版本清单见 [baseline 元数据](references/baseline.json)，结构化默认规则见 [shared 档案](references/author-shared.json)。
+- **先组织故事，再展开章节。** 具体情境与研究对象 → 关键矛盾或约束 → 现有研究进展 → 明确 gap → 本文响应 → 主要发现及意义。每段承担一个推进任务；承接前段已经引入的对象，让下一步自然发生。
+- **严格清除防御性写作。** 直接写研究完成了什么、发现了什么、如何发挥作用。删除默认追加的自我免责、假想质疑、过密口径说明和核验门闸，不写“是什么而不是什么”“X 无法说明 Y”“仍需更多证据”等模板。保持实际事实和必要定义，把模型条件放在方法位置；遇到材料缺项，在正文外留下简短编辑待办，不用保守尾句填补。具体改写见通用指南。
+- **交替使用句式。** 混用 `-ing` 短语与 `which`、`where` 从句，后两类合计略多，按语义自然分配。`which` 承接对象、机制或结果，`where` 说明情境或符号含义，`-ing` 表达同步过程、方式或直接后果。主句保持清楚，避免层层套接和悬垂修饰；不机械计算比例。
+- **用关系选择过渡。** 用 `In particular,` 聚焦，用 `Specifically,` 具体化，用 `Then,` 推进步骤，用 `In this case,` 承接情境，用 `As a result,` 引出结果。`Therefore,`、`However,`、`Thus,` 一般放在句首突出推理或转折。跨句还需承接实际对象，不能只添加连接词。
+- **分别管理摘要与正文缩写。** 同一术语在摘要首次出现写“完整名称（缩写）”，在正文首次出现重新写全称，后续保持缩写。正式方法名与缩写采用一致大小写；图表独立阅读时按需要补图注定义。
+- **实际制作符号表。** 使用形式化符号时，交付包括符号、含义、类型或维度、取值域或单位、首次位置的表格，并与公式及文内首次定义一致。按论文需要合并列；不能仅建议作者补表。纯定性稿按实际内容整理术语，不凭空加入符号。
+- **让综述小节有明确收束。** 每个文献综述小节末尾完成“领域进展综合与评述 → 具体研究 gap → 本文对应响应”。评述具体能力或解释机制，把已有文献和本文实际贡献连接起来；引用随论断放置，不虚构“尚无人研究”。
+- **让结果回到问题。** 先给主要发现与相关表图，再解释机制与情境含义。引言的问题、综述的 gap、方法的设计和结果的回答使用一致术语；管理启示落实到决策者、动作和采用情境。
 
-## 4. 实际写稿
+细节、原创句式与表格样例见 [通用指南](references/craft.md) 和 [写作示例](references/writing-examples.md)。来源类型、实际复核范围与待补充内容见 [匿名来源笔记](references/source-notes.md)。观察到的样本习惯与维护者明确要求分别登记，示例均为重新构造的教学文本。
 
-1. **锁定科学事实。** 对齐研究版本、对象和时点、数据权限、术语、假设、对照和证据。区分已完成、计划中与取消的内容。旧会话同名文件、其他文章和助手草稿不能覆盖当前明确事实。
-2. **组织研究故事。** 说明具体矛盾如何产生问题，已有解释留下什么，本文必须解决什么，哪项结果会改变判断。初稿从笔记组织成正文；只有用户要求提纲时才止于提纲。仅要求故事时先给一段无需算法缩写即可理解的表述。
-3. **衔接上下文。** 说明上一段已经得到什么，此处还缺哪一步，后续分析如何回应。只补必要桥接句。让引言中的问题在实验、讨论或结论得到回应；局部润色不必每段附加管理意义。具体句式与段落节奏服从当前个人配置。
-4. **校验证据。** 保护数值、方向、单位、分母、假设、符号、公式、图表和引用键。区分定理与动机、样本与总体、共同消融与单独作用、预测与因果、离线覆盖与实际工时。若措辞越过证据，改为有依据的最强可用表述；事实冲突要标明，不静默裁决，不补造定稿、引文、实验或管理效果。
-5. **交付成稿。** 默认保持原稿语言；中文提出英文改稿时以英文成稿为先。需要 LaTeX 时给可复制的完整代码块，除非用户另有格式要求。只对关键逻辑调整和未决科学事实作简短说明。输出前核对代词、比较基准、过渡和贡献是否对应。
+## 4. 完成实际写作
 
-## 5. 个人学习入口
+先使用当前有效稿件与上下文，确认研究问题、方法版本、符号和已有结果；无需把这些准备动作写进论文。按用户要求组织完整正文，局部润色保持原有数值、术语、引用键和公式。让每个新增句子承担定义、论证、解释或承接任务。
 
-用户可直接说“使用 `$personal-writing` 执行 `update`，从这些修改记录中学习我的写作习惯”。先读本人的 `update-prompt.md`；首次建立时使用 [可编辑起始提示词](prompts/update-starter.md)。用户可以完善学习重点、语言、体裁和排除范围，后续升级不覆盖其修改。确认材料范围后由 AI 阅读、归因并生成补丁，再由 `scripts/update.py` 预览和保存。不要宣称脚本能自动理解或取得所有本地 AI 历史。
+保持原稿语言。中文提出英文改稿时优先给可替换的英文正文；需要 LaTeX 时给完整可复制内容。仅在科学事实冲突或实质结构变化时附简短编辑说明。交付前通读一次，修正防御性尾句、连接词位置、从句指代、重复缩写展开、遗漏符号及综述小节的结尾。
+
+## 5. 持续学习与匿名共享
+
+个人数据默认位于 `~/.personal-writing/users/<代号>/`，或 `PERSONAL_WRITING_HOME` 指定的仓库外目录。个人 `update` 先读本人的 `update-prompt.md`；首次初始化复制 [可编辑起始提示词](prompts/update-starter.md)，后续升级保留使用者修改。由 AI 阅读指定记录、区分事实修正与风格偏好、生成补丁；脚本负责合成、预览和保存，不自行访问所有 AI 历史。
+
+维护者后续补充的可共享知识进入 baseline，其他使用者从各自材料提炼个人差异。共享来源使用中性编号与抽象定位，示例重新撰写；私有映射、原始论文和完整会话留在其原位置。默认不随写作输出作者画像或来源身份。内容清单见 [baseline 元数据](references/baseline.json)，结构化规则见 [共享档案](references/author-baseline.json)。
