@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maintain the shared shared baseline; use update.py for local personal learning. Python 3.9+."""
+"""Maintain the shared writing baseline; use update.py for local personal learning. Python 3.9+."""
 import argparse
 import copy
 import json
@@ -132,7 +132,7 @@ def main():
             s.add_argument("--genre", choices=sorted(GENRES))
             s.add_argument("--all-states", action="store_true")
         if name == "baseline-update":
-            s.set_defaults(author="shared")
+            s.set_defaults(author="baseline")
         if name in ("apply", "baseline-update"):
             s.add_argument("--input", default="-", help="JSON patch file or stdin")
             s.add_argument("--write", action="store_true", help="Save after preview")

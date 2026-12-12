@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Personal overlays on the shared writing baseline; Python 3.9+, local files only."""
+"""Personal overlays on a shared writing baseline; Python 3.9+, local files only."""
 import argparse
 import copy
 import hashlib
@@ -13,7 +13,7 @@ import profiles as core
 
 ROOT = Path(__file__).resolve().parents[1]
 ABSENT = object()
-RESERVED = {"shared", "baseline"}
+RESERVED = {"baseline"}
 GENRES = ("management", "hybrid", "algorithm")
 
 
@@ -47,7 +47,7 @@ def home():
 
 def user_id(value):
     core.ident(value)
-    require(value not in RESERVED, "shared and baseline are reserved for the maintainer baseline")
+    require(value not in RESERVED, "baseline is reserved for shared writing defaults")
     return value
 
 
@@ -70,11 +70,13 @@ def baseline():
     manifest_path = ROOT / "references/baseline.json"
     raw = manifest_path.read_bytes()
     manifest = core.loads(raw.decode("utf-8"))
-    require(manifest.get("id") == "shared" and core.plain(manifest.get("version")), "Invalid baseline manifest")
+    require(isinstance(manifest, dict) and core.plain(manifest.get("version")), "Invalid baseline manifest")
+    baseline_id = core.ident(manifest.get("id"))
+    profile_name = manifest.get("profile", "references/author-baseline.json")
     files = manifest.get("files")
     require(isinstance(files, list) and files and all(isinstance(f, str) for f in files)
             and len(set(files)) == len(files), "Baseline files must be a unique list")
-    require("references/author-shared.json" in files, "Baseline must include the shared profile")
+    require(isinstance(profile_name, str) and profile_name in files, "Baseline must include its profile")
     contents = {"references/baseline.json": raw}
     for name in files:
         relative = PurePosixPath(name)
@@ -83,14 +85,27 @@ def baseline():
         path = ROOT / name
         require(inside(path.resolve(), ROOT.resolve()), "Baseline path escapes the skill")
         contents[name] = path.read_bytes()
-    shared = core.check(core.loads(contents["references/author-shared.json"].decode("utf-8")), "shared")
+    shared = core.check(core.loads(contents[profile_name].decode("utf-8")), baseline_id)
     hashes = {name: digest(data) for name, data in sorted(contents.items())}
-    return {"id": "shared", "version": manifest["version"], "fingerprint": digest(hashes),
+    return {"id": baseline_id, "version": manifest["version"], "fingerprint": digest(hashes),
             "files": hashes, "rules": shared["rules"]}
 
 
 def metadata(snapshot):
-    return {key: snapshot[key] for key in ("id", "version", "fingerprint")}
+    # Historical local snapshots can retain an old label; do not publish it.
+    return {"id": "baseline", "version": snapshot["version"], "fingerprint": snapshot["fingerprint"]}
+
+
+def legacy_token(value):
+    return "legacy-" + digest(value)[:12]
+
+
+def displayed_rule(rule, current):
+    shown = copy.deepcopy(rule)
+    if "replaces" in shown:
+        shown["replaces"] = [target if target in current["rules"] else legacy_token(target)
+                             for target in shown["replaces"]]
+    return shown
 
 
 def bare_profile(profile):
@@ -108,10 +123,11 @@ def validate(profile, structural_only=False):
     require(type(profile["schema_version"]) is int and profile["schema_version"] == 1, "Unknown profile schema")
     snapshot = profile["baseline"]
     require(isinstance(snapshot, dict) and set(snapshot) == {"id", "version", "fingerprint", "files", "rules"}
-            and snapshot["id"] == "shared" and core.plain(snapshot["version"])
+            and core.plain(snapshot["id"]) and core.plain(snapshot["version"])
             and isinstance(snapshot["files"], dict) and isinstance(snapshot["rules"], dict)
             and isinstance(snapshot["fingerprint"], str) and len(snapshot["fingerprint"]) == 64,
             "Invalid acknowledged baseline snapshot")
+    core.ident(snapshot["id"])
     simple = bare_profile(profile)
     if structural_only:
         for rule in simple["rules"].values():
@@ -223,7 +239,8 @@ def drift(profile, current):
                 "baseline_changed": False, "mode": "baseline-only"}
     old = profile["baseline"]
     before, after = old["rules"], current["rules"]
-    changed = {key: {"before": before[key], "after": after[key]} for key in sorted(before.keys() & after.keys())
+    changed = {key: {"before_fingerprint": digest(before[key]), "after": after[key]}
+               for key in sorted(before.keys() & after.keys())
                if before[key] != after[key]}
     affected = {}
     for key, rule in profile["rules"].items():
@@ -231,16 +248,18 @@ def drift(profile, current):
             continue
         targets = rule.get("replaces", [])
         report = {"changed": [t for t in targets if t in changed and after[t]["state"] == "active"],
-                  "missing": [t for t in targets if t not in after],
+                  "missing": [legacy_token(t) for t in targets if t not in after],
                   "inactive": [t for t in targets if t in after and after[t]["state"] != "active"]}
         if any(report.values()):
             affected[key] = report
     return {"user": profile["user"], "revision": profile["revision"],
             "baseline_fingerprint": current["fingerprint"], "current_baseline": metadata(current),
             "acknowledged_baseline": metadata(old), "baseline_changed": old["fingerprint"] != current["fingerprint"],
-            "changed_files": sorted(name for name in old["files"].keys() | current["files"].keys()
-                                    if old["files"].get(name) != current["files"].get(name)),
-            "added_rules": sorted(after.keys() - before.keys()), "removed_rules": sorted(before.keys() - after.keys()),
+            "changed_files": sorted(name for name in current["files"]
+                                    if old["files"].get(name) != current["files"][name]),
+            "removed_file_count": len(old["files"].keys() - current["files"].keys()),
+            "added_rules": sorted(after.keys() - before.keys()),
+            "removed_rules": sorted(legacy_token(key) for key in before.keys() - after.keys()),
             "changed_rules": changed, "affected_replacements": affected}
 
 
@@ -254,12 +273,13 @@ def effective(profile, current, genre=None):
         masked = {target for rule in own.values() for target in rule.get("replaces", [])}
         inherited = {key: rule for key, rule in current["rules"].items()
                      if rule["state"] == "active" and rule["genre"] in ("all", group) and key not in masked}
-        rendered[group] = {"rules": [dict(rule, id=key, origin="baseline/shared") for key, rule in inherited.items()]
-                          + [dict(rule, id=key, origin="personal/" + profile["user"]) for key, rule in own.items()],
+        rendered[group] = {"rules": [dict(rule, id=key, origin="baseline") for key, rule in inherited.items()]
+                          + [dict(displayed_rule(rule, current), id=key, origin="personal/" + profile["user"])
+                             for key, rule in own.items()],
                           "replaced_baseline_rules": sorted(masked & current["rules"].keys())}
     return {"mode": "personalized" if profile else "baseline-only", "user": profile["user"] if profile else None,
             "priority": ["scientific facts and evidence constraints", "current explicit task", "active personal preferences",
-                         "shared baseline"], "effective_by_genre": rendered, "diagnostics": drift(profile, current),
+                         "shared writing baseline"], "effective_by_genre": rendered, "diagnostics": drift(profile, current),
             "candidate_rules": sorted(k for k, r in personal.items() if r["state"] == "candidate")}
 
 
@@ -300,7 +320,7 @@ def revise(profile, delta, current):
             demoted.append(key)
         for target in rule.get("replaces", []):
             base = current["rules"].get(target)
-            require(base is not None and base["state"] == "active", "Replacement requires a current active target: " + target)
+            require(base is not None and base["state"] == "active", "Replacement requires a current active baseline target")
             require(rule["genre"] == "all" or base["genre"] == "all" or rule["genre"] == base["genre"],
                     "Replacement has no overlapping genre: " + target)
     require(revised != profile, "No change")
@@ -377,7 +397,7 @@ def main():
             revised, demoted = revise(profile, delta, current)
             report = {"kept_as_candidate": demoted,
                       "added_sources": sorted(revised["sources"].keys() - profile["sources"].keys()),
-                      "changed_rules": {key: rule for key, rule in revised["rules"].items()
+                      "changed_rules": {key: displayed_rule(rule, current) for key, rule in revised["rules"].items()
                                         if rule != profile["rules"].get(key)},
                       "baseline_acknowledgment": "unchanged; use sync after reviewing baseline changes"}
         else:
