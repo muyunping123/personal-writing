@@ -1,69 +1,77 @@
-# update：学习使用者的个人写作风格
+# update：学习个人写作习惯
 
-把 `update` 解释为更新当前使用者的本地个人层。shared 的全部既有知识和后续维护是共同 baseline；读取并继承其中适用的写法，再记录该使用者的差异。只有明确的 `baseline-update` 或 shared 本人的 baseline 维护请求才按 [baseline 维护](baseline-maintenance.md) 修改共享内容。作者代号本身不构成维护授权。
+`update` 维护使用者的本地个人层。共享 baseline 提供通用写法与三类论文方法，个人层保存本人的差异。维护共享内容使用 [baseline-update](baseline-maintenance.md)。
 
-## 操作边界与存储
+## 个人数据
 
-- 普通改稿只影响本次文稿。用户明确说“执行 update”“记住我的长期偏好”“从这些修改记录更新我的风格”时才持久学习。若要求预览，只读材料并给建议，不建档、不写入。
-- 本地数据默认位于 `~/.personal-writing`；可用 `PERSONAL_WRITING_HOME` 指向另一个持久目录，不能指向技能仓库内部。每位使用者拥有 `users/代号/profile.json` 和可自行编辑的 `update-prompt.md`，当前档案选择保存在 `settings.json`。
-- 普通 `update` 只写本地个人层，不更改 `references/author-shared.json`、三类指南、共享提示词或 baseline 版本，也不推送共享仓库。用户要备份个人层时，按其明确指定的目标另行处理；不要夹带在 baseline 更新中。
-- 无个人档案时使用 baseline，不宣称使用者就是 shared。初始化只创建空的个人差异，不把 shared 的来源复制成使用者的证据。每位使用者的材料、规则和提示词独立。
+默认目录为 `~/.personal-writing`，也可通过 `PERSONAL_WRITING_HOME` 指定技能仓库之外的位置。每个档案包含 `users/代号/profile.json` 与可编辑的 `update-prompt.md`；`settings.json` 保存当前选择。共享规则位于 `references/author-baseline.json`。
 
-## 从自然语言请求执行更新
+普通改稿只影响本稿。用户要求学习或记住长期习惯时才更新个人层；指定“仅预览”时不写入。个人更新不进入共享仓库。首次建档以 baseline 为默认，个人差异与证据从空白开始。
 
-1. **确定目标。** 运行 `python3 scripts/update.py list`，使用明确指定或当前激活的档案。代号使用小写英文字母、数字和短横线，首字符为字母；`shared` 与 `baseline` 保留给共同 baseline。首次要求保存时用 `init 代号 --label "显示名"`；首次建档自动激活，以后用 `use 代号` 切换，不根据论文署名猜测操作者。
-2. **读取已有知识。** 查看 `status 代号`、`show 代号 --genre 体裁`、该人的 `profile.json` 及 `prompt 代号`。读取当前 baseline 和个人提示词，保留已有候选、来源与停用历史。个人提示词可细化学习重点，不能扩大用户本次授权的材料范围。
-3. **读取真实材料。** 限于用户指定的本地项目、AI 会话导出、版本差异、前后稿及本次对话。按 [本地材料学习](codex-intake.md) 辨认用户实际纠正、明确采纳、反复拒绝与未采纳的 AI 建议。脚本负责校验和保存；阅读、归因和提炼由当前 AI 完成，不宣称脚本能自动理解所有 AI 应用的历史。
-4. **生成差异补丁。** 优先去重，区分新增偏好、体裁内替代、旧偏好停用和候选。科学事实、数字、引文及证据边界始终保留。当前明确任务要求优先于长期风格；已生效个人偏好优先于同范围 baseline。具体稿件事实不推广为个人写法。
-5. **预览并按请求保存。** 从 `status` 取得当前 baseline 指纹，从目标档案取得实际 revision，生成绑定目标的补丁，先运行 `update 代号 --input PATCH_PATH`。用户已要求更新保存时，核对预览后对同一补丁加 `--write`，无需重复请求许可。仅要求预览时止于预览。没有可读材料或身份证据时，不制造学习结果。
-6. **核对结果。** 运行 `check` 和目标体裁的 `show`，确认只改变目标个人层。简报新增、替代、停用、候选和未解决冲突。没有新证据或规则完全重复时不升版。若保存失败，保留可导入补丁并明确尚未生效。
+## 从自然语言请求执行
 
-## 常用命令
+1. 用 `list` 确定指定或当前档案。代号为小写字母、数字和短横线，首字符为字母；`baseline` 为共享基线保留字。首次保存用 `init 代号 --label "显示名"`，首次建档自动激活，其他档案用 `use` 切换。仅预览且尚未建档时，在内存中拟定差异即可。
+2. 读取 `status`、`show`、个人档案及 `prompt`。再按 [材料学习流程](codex-intake.md) 阅读用户指定的论文、会话导出或前后稿。由 AI 提炼习惯，脚本负责保存；不宣称能够自动取得所有应用历史。
+3. 先整理通用习惯，再分出体裁特有的写法。用 `all` 表示确实跨体裁的规则，用 `management`、`hybrid`、`algorithm` 保存特定类别规则，正文中的条件进一步限定章节或任务。已有 baseline 默认不重复登记为本人证据。
+4. 形成新增、替代、停用或候选规则。来源采用“材料01，结果段修改”等匿名定位，不写姓名、机构、文章题名、DOI、私人路径或可反查身份的原句。原始资料留在用户指定位置。
+5. 取得实际 revision 与当前 baseline 指纹后生成补丁，运行 `update 代号 --input PATCH_PATH` 预览。用户已要求保存时对同一补丁加 `--write`，随后运行 `check` 和对应体裁的 `show`。无需重复询问已授权的保存。
+6. 简述生效、停用和候选变化。重复材料或同义规则不重复添加；写入失败时保留可导入补丁，说明保存状态。
 
-在技能目录运行，Windows 可将 `python3` 换为 `py -3`。以下 `lin` 是示例身份，不要未经用户请求在真实环境中创建。
+## 学习重点
+
+| 通用初稿习惯 | 类别特有习惯 |
+|---|---|
+| 研究故事、主张推进、段落承接、句子节奏与语气 | 管理类的理论解释、决策主体、行动与组织机制 |
+| -ing 结构与 which/where 从句的组合，以及从句清晰的指代 | 交叉类的管理问题、设计要求、方法机制与采用价值 |
+| 句首过渡、摘要和正文各自的缩写首定义、符号表 | 算法类的问题形式化、推导组织、算法步骤与实验解释 |
+| 综述小节末尾的领域评述、具体 gap 与本文承接 | 某类稿件或特定章节独有的段落和表达习惯 |
+
+以上是观察维度。共享基线已提供可用默认值；只有真实的本人反馈或样本支持，才作为该使用者的新增偏好。保留 baseline 对防御性写作的严格约束：正文直接推进研究内容，不主动添加自我辩护、无关否定对照、泛化的证据不足声明或反复的口径解释。必要定义与条件放在实际使用的位置，内部核实过程不写成论文段落。
+
+## 命令
+
+以下 `writer-a` 仅为匿名示例；Windows 可将 `python3` 换为 `py -3`。
 
 ```sh
-python3 scripts/update.py init lin --label "Lin"
-python3 scripts/update.py use lin
-python3 scripts/update.py prompt lin
-python3 scripts/update.py status lin
-python3 scripts/update.py show lin --genre hybrid
-python3 scripts/update.py update lin --input PATCH_PATH
-python3 scripts/update.py update lin --input PATCH_PATH --write
+python3 scripts/update.py init writer-a --label "写作者A"
+python3 scripts/update.py use writer-a
+python3 scripts/update.py prompt writer-a
+python3 scripts/update.py status writer-a
+python3 scripts/update.py show writer-a --genre hybrid
+python3 scripts/update.py update writer-a --input PATCH_PATH
+python3 scripts/update.py update writer-a --input PATCH_PATH --write
 python3 scripts/update.py check
 ```
 
-不传 `--genre` 时，`show` 分别显示三类有效规则；`--genre all` 只显示通用规则。
+`show` 不带体裁时分别显示三类有效规则；`--genre all` 只显示通用规则。
 
-## 个人补丁与证据规则
+## 补丁与来源
 
-补丁由 AI 根据已读材料生成，使用者无需手写 JSON。必填 `user`、`base_revision`、`baseline_fingerprint`；后两项必须取自当前实际状态，不能为了绕过冲突改写数字或指纹。
+必填 `user`、实际 `base_revision` 和当前 `baseline_fingerprint`。AI 负责生成补丁，使用者无需手写 JSON。
 
-| 字段 | 用途 |
+| 字段 | 用法 |
 |---|---|
-| `sources` | 新来源 ID → `{kind, work, locator}`。只保存简短、脱敏且可定位的来源说明。 |
-| `rules` | 新规则 ID → `{genre, state, text, sources}`，可加 `replaces`。规则写清适用条件、可执行写法与例外。 |
-| `replaces` | baseline 规则 ID 数组。仅当个人规则为 `active` 且适用当前体裁时，替代相应 baseline 规则；`candidate` 不遮蔽 baseline。 |
-| `promote` | 旧候选 ID → 新增支持来源 ID 数组。满足证据门槛后才生效。 |
-| `retire` | 要停用的本地规则 ID 数组。停用保留历史；替代规则停用后，相应 baseline 默认重新生效。 |
+| `sources` | 来源 ID → `{kind, work, locator}`，保留简短匿名定位。 |
+| `rules` | 规则 ID → `{genre, state, text, sources}`，可加 `replaces`。 |
+| `replaces` | 在该个人规则生效的体裁内替代对应 baseline 规则。候选不影响默认写法。 |
+| `promote` | 旧候选 ID → 新增支持来源的 ID 数组。 |
+| `retire` | 停用本地规则并保留历史；相应 baseline 默认重新生效。 |
 
-`genre` 为 `all`、`management`、`hybrid` 或 `algorithm`。只在算法稿替代 `syntax`，不能改变管理稿的同一默认规则。同一体裁内对同一目标只保留一条生效的替代规则；有新的长期改法时，在同一补丁停用旧规则并增加新规则。需要长期取消某项默认写法时，用带理由和适用范围的个人规则替代它，例如“不预设所有引言都以现实错位开篇，按本稿最清晰的研究问题选择开头”，而不是删除共享规则。
+`active` 用于写稿，`candidate` 供后续学习，`retired` 停用。本人长期指令用 `instruction`，明确采纳且可推广的改法用 `approved`；本人样本用 `published` 或 `draft`；参照和未采纳建议用 `reference` 或 `note`。
 
-`state` 为 `active`、`candidate` 或 `retired`。`instruction` 表示本人明确的长期写作要求；`approved` 表示本人明确采纳且可推广的改法；`published`、`draft` 表示核实归属的本人样本；`reference`、`note` 为参照或未被接受的辅助材料。不能把助手草稿自动标为 `approved`。
+明确长期指令或明确接受的通用改法可生效。纯文本推断需至少两项独立 `work` 支持；同篇论文多个版本共用 work。规则内容改变时停用旧规则并新增，保留原有来源。同一体裁对同一 baseline 目标只保留一条生效替代；多项要求合为一条有清楚适用范围的规则。
 
-本人明确指令或明确接受的通用修改可生效。仅从文章推断的偏好需至少两项不同 `work` 的本人作品支持；同篇论文的初稿、返修、预印本、发表版和不同语言版本属于同一 work。单篇线索保留候选。新增来源不能冒用 baseline 中的 shared 证据。规则内容改变时停用旧 ID、增加新 ID；不覆盖旧来源。
+## baseline 更新与个人提示词
 
-## baseline 升级与个人偏好保留
-
-拉取新版技能后先运行 `status 代号`。指纹覆盖 baseline 清单中的指南、示例、入口和提示词等知识文件，不只检查 shared 档案的 revision。`show` 使用当前 baseline 加个人层，并报告变化；个人规则和自定义提示词不会被清空。
-
-查看变化后，用 `sync 代号` 预览，再用 `sync 代号 --write` 记录已核对的 baseline。若个人规则替代的 baseline 目标变了，先比较新旧含义；仍适用时，用诊断中列出的目标 ID 明确记录已核对，例如：
+拉取新版后运行 `status`。个人规则和提示词继续保留；`show` 结合当前 baseline 输出。若个人替代项受到影响，读取对应本地规则并决定继续采用、改指新目标或改为独立偏好。
 
 ```sh
-python3 scripts/update.py sync lin
-python3 scripts/update.py sync lin --write --reviewed-targets syntax
+python3 scripts/update.py sync writer-a
+python3 scripts/update.py sync writer-a --write --reviewed-targets syntax
 ```
 
-只列实际看过的目标，不自动接受全部。目标已被删除或停用时，先用 `update` 停用旧个人规则，并按需要新增指向新目标的规则或无 `replaces` 的独立偏好，再执行 `sync`。个人更新本身不会偷偷确认 baseline 升级。指南中的语义冲突仍需 AI 阅读处理，指纹只定位变化，不替代判断。
+上例的 `syntax` 应替换为本次实际需要复核的目标；没有目标变化时省略 `--reviewed-targets`。已移除或停用的目标先通过个人 `update` 处理，再 `sync`。
 
-初始化会把 [基础更新提示词](../prompts/update-starter.md) 复制为该人的 `update-prompt.md`，以后不会覆盖。用户可以直接编辑这份本地文件，或明确要求 AI 完善它。新版默认提示词只供比较和选择性吸收；更新某人的提示词不修改他人提示词或共享模板。
+读取旧版档案不改文件，个人更新也保留其历史 baseline 快照；明确 `sync` 后才换成当前快照。可见诊断使用中性元数据、内容指纹、移除数量和 `legacy-*` 标记，不复述历史身份信息。根据受影响的本地规则 ID 处理即可，不将旧快照或来源映射打包分享。
+
+初始化只复制一次 [起始提示词](../prompts/update-starter.md)。用户可以持续编辑自己的副本；后续 baseline 升级不覆盖个人修改。提示词只调整学习重点或流程时，不必新增写作规则。

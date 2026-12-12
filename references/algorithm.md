@@ -1,43 +1,61 @@
-# 算法类 | 从失败条件、机制到可复现的检验
+# 算法类：以问题结构、方法机制与理论性质为主线
 
-将主要贡献落在任务定义、学习原则、算法性质、效率或可复现证据上。用应用场景解释假设的来源即可。按研究实际选择理论、方法、系统、评测或资源贡献。
+先应用 [通用初稿与语言](craft.md) 的共同要求。本类论文将主要贡献放在学习原则、表征、优化、推断、算法性质、效率或评测资源上。
 
-## 初稿主线
+## 1. 从任务结构展开
 
-1. **任务和失效。** 指出模型能观察什么、需输出什么、现有做法隐含哪条假设、它在哪个最小例子下失效。先给一个可辨认的失败，再决定是否需要新表征、损失、推断或评测协议。用一句通俗的话把研究故事说清，再展开技术细节。
-2. **研究差异。** 按信息访问、优化对象、反馈时点、部署预算等关键坐标分组相关工作。让最近方法与本文在同一维度上比较。效率需交代训练、更新、推理或人工成本中的哪一种。
-3. **形式化。** 分清数据生成、人工扰动与优化时的局部扰动。写明标签定义、采样单位、维度、独立性、条件分布、噪声、待学参数和固定量。对序列或流式问题标出事件、预测、标签返回、更新的时间顺序。将训练、验证、模型选择、测试能访问的数据和标签分别列清。
-4. **推导与算法。** 在式前解释需要控制哪个量。式后定义新符号、解释一项关键关系和下一选择。对象多时分清总体、经验和数值近似。把理论项映射到算法可实现操作，说明无法直接观测的项由什么替代。规范交代初始化、冻结、更新、选择与部署的顺序。将证明细节按稿件结构放入附录。
-5. **实验。** 先说比较能排除什么解释，再写指标与设置。并列公平的控制条件与不能完全控制的差异。需要时报告强基线、单模块与组合、敏感性、失败组、效率和可复现实验条件。计划和已完成实验分别用将来、建议语气与事实语气。
-6. **结论。** 提炼机制在哪些条件下有用，哪类输入或任务仍失败，失败如何产生可操作的后续检验。别为算法稿补写与当前实验无关的社会后果。
+从模型的输入、输出和关键任务关系进入，给出一个容易理解的例子，再提炼核心技术问题。围绕这一问题说明现有方法的侧重、本文的设计思路和新形成的认识。
 
-## 公式、证明与附录
+形式化定义集中交代数据、变量、目标与模型条件，随后用统一符号贯穿公式、伪代码与结果。符号表作为正文的实际组成部分随方法更新。涉及序列或迭代过程时，明确观测、预测、反馈和更新的顺序。
 
-- 保留原 LaTeX 环境、标签、引用、宏、索引、向量粗体及上下标。遵循正文现有记法，检查新符号首次出现及与伪代码映射。只润色证明时不替作者更换定理。若有反例，明确指出受影响的命题和最小可成立版本。
-- 写清假设、对象、关键不等式、求和或取期望的理由与结论。说明是必要、充分、存在、最优、稳定还是一致性。不要把可行解集合扩大、下界改善、代理损失下降混作实际性能提升。
-- 区分逐点不等式与需独立性的统计保证。重复端点不妨碍逐点求和，但可能影响方差或置信区间。同一个条件风险的上下界不能直接比较不同规则的真实风险次序。
-- 舍弃无支撑的逻辑跳跃。例如固定视图上的连续函数在紧单纯形上取得最小值，凸性保证局部极小也是全局极小。二者不保证唯一性、数值迭代已到最优、神经网络整体凸或目标域收益。
-- 区分识别可靠、置信度校准、拒判覆盖、排序质量和固定阈值分类。一个模型的不同指标可能反向变化。用反例解释何以需要另一项直接检验，避免把反例写成模型有效性证据。
+## 2. 按贡献类型安排重点
 
-## 原创过渡示例
+| 贡献类型 | 主要叙述顺序 |
+|---|---|
+| 方法与表征 | 问题特征 → 设计原则 → 结构与目标 → 实现过程 → 研究发现 |
+| 理论与优化 | 数学对象 → 假设 → 关键性质 → 推导 → 算法选择 |
+| 系统与效率 | 工作负载 → 计算结构 → 实现机制 → 性能规律 |
+| 评测与资源 | 研究任务 → 数据或评测设计 → 比较维度 → 主要发现与使用方式 |
 
-**从时间约束到可用样本。**
+以最主要的一条贡献组织全文。相邻类型的内容在对应章节中补充，保持任务定义、理论对象和实验目标的一致性。
 
-> A label that arrives at time \(t+d\) describes the observation made at \(t\). If the underlying distribution changes during the delay, the newest label may describe an earlier regime. We therefore index each update by both the observation time and the time at which its label becomes available.
+## 3. 按算法情境补充特有写法
 
-**从理论到选择。**
+以下是任务类型的组织建议，按当前论文实际采用的机制选用。通用的句式、缩写、符号与综述要求继续使用 craft.md。
 
-> The bound applies to each observed margin and therefore survives averaging over pairs that share an endpoint. It does not establish that every decrease in the surrogate loss improves empirical discrimination. We evaluate discrimination directly when selecting the model.
+| 算法情境 | 需要突出的问题与表达 |
+|---|---|
+| 排序与推荐 | 定义比较对象、候选集合和排序目标；从偏好或相对关系解释目标函数，结果围绕排序质量及其任务用途展开。 |
+| 多源表示与融合 | 说明各来源提供的信息、表示粒度及交互关系，再解释融合操作如何利用互补性或处理分歧；消融对应信息来源和协同机制。 |
+| 鲁棒学习与跨域学习 | 在问题定义中说明变化来自数据、标签还是环境；将目标中的关键项接到相应变化，再按条件组织表现和机制解释。 |
+| 持续学习与在线更新 | 按观测、预测、反馈、更新的顺序写清时间过程；解释历史信息如何保存、新信息如何进入，以及更新机制产生的学习规律。 |
+| 序贯决策与资源配置 | 围绕状态、行动、反馈和资源约束组织模型；将策略或求解步骤接到决策目标，用不同条件下的选择规律解释结果。 |
+| 优化与高效计算 | 解释目标结构与更新步骤之间的关系，推导与收敛量或计算复杂度对应；效率段围绕实际占用计算的步骤展开。 |
 
-**从反例到算法任务。**
+同一稿件可涉及多种情境，围绕主要研究问题组织一条主线；在相关章节加入其余必要内容。
 
-> A calculation can use authentic figures and still answer a different question. Adding a subtotal to one of its components counts the component twice. This motivates checking both the relation between the operands and the quantity represented by the result.
+## 4. 让公式与推导参与论证
 
-**从负结果到可判别的实验。**
+式前用一句话说明这一量或关系在方法中的作用。式后解释新增符号及关键关系，再引出下一步。where 适合承担变量定义，which 适合解释该结构在方法中的作用，-ing 短语适合串联计算动作。
 
-> Restoring source performance leaves open whether the update improves transfer. We compare the updated model with its frozen predecessor under the same source validation rule and measure the change in each held-out domain.
+定理按假设、结论和必要解释直接陈述。证明先给推导思路，再依次展开等式、不等式与结论；正文突出核心关系，较长计算按稿件结构放入附录。把理论项对应到具体可实现操作，使分析自然进入算法设计。
 
-## 结果与实验方案的两种交付
+原创衔接示例：
 
-- 有结果时，按“比较口径、关键量级、例外、证据允许的解释”写。绝对百分点和相对增幅分开，明确均值在哪些维度上聚合，检验显著性需已有检验依据。可视化、插值示意、模拟预算、离线评测和真实部署各自标明。
-- 需要下一轮研究方案时，优先给最有区分力的少数实验。逐项写假设、最小改动、必要对照、数据隔离、支持或推翻的信号及停止条件。先检验异常是否存在，避免先假定算法会在某一组失败再追求该现象。
+> The objective contains a fitting term and a stability term, which together determine the update direction. Specifically, the stability term links consecutive parameter estimates. Thus, the optimization step incorporates information from the previous iteration, preserving continuity as new observations arrive.
+
+## 5. 综述小节末落到技术 gap
+
+围绕任务假设、信息利用、表示关系、优化目标或推断机制组织相关研究。每节结尾综合该类方法的能力，提炼本文所处理的具体技术 gap，再指向本文的分析或设计选择。将最接近的方法放在相同问题维度下讨论。
+
+原创收束示例：
+
+> This line of research provides effective representations for observations within a common feature space. In particular, the learned geometry captures relationships among samples in the current batch. A further question concerns how this geometry should evolve across successive batches, where the available relationships change over time. We study this question through a structured update of the representation.
+
+## 6. 用实验说明方法规律
+
+结果段先交代主要发现和关键差值，再解释与设计选择的关系。总体结果、模块作用、参数变化与效率各自回答清楚的问题。沿图表中实际出现的模式组织正文，突出有解释力的比较，避免逐行复述表格。
+
+对消融先点明改动，再解释结果对应的设计作用。对敏感性区分任务条件的变化与模型参数的变化，用曲线形态和关键区间说明规律。效率分析围绕论文实际研究的训练、更新或推理过程展开。
+
+结论提炼方法带来的核心认识，并与引言中的技术问题呼应。后续方向可以从一个具体的新任务、结构扩展或算法步骤自然展开。

@@ -1,40 +1,36 @@
-# 管理算法交叉类 | 从管理约束推出可检验的设计原则
+# 管理算法交叉类：把管理问题转化为设计知识
 
-把管理问题写到足以改变输入、可用标签、模型动作、风险定义、资源约束或评价标准的程度。突出设计知识的可迁移部分。让算法研究者看得懂实现，让管理读者能判断何时值得采用。
+先应用 [通用初稿与语言](craft.md) 的共同规则。本类论文围绕“管理情境—设计要求—算法机制—评价发现—管理认识”展开，使技术选择回应具体决策问题。
 
-## 先搭成一条可追溯的论证
+## 1. 用情境推出设计要求
 
-在起草前给每个关键主张配一行短笔记，只有用户要结构诊断时才输出表。依据已有材料逐格填，未知就留空。以下为独立示例，不能移植为稿件事实。
+说明谁在何种情境下做什么决定，再提炼该决定对信息、反馈、处理能力或资源配置提出的要求。将这些要求写成方法需要具备的能力，例如协调不同来源的判断、随反馈更新优先级、在给定资源下分配任务。
 
-| 情境与失配 | 必需的能力 | 机制或评价 | 判别性比较 | 可说到哪里 |
-|---|---|---|---|---|
-| 平台只看到账号的点击流，多个使用者的偏好混在一起 | 兼顾账号长期规律和当下偏好 | 估计潜在子序列，分层建模 | 相同信息下比较仅账号、仅子序列和二者结合 | 推荐表现，不能由此断言恢复真实身份 |
-| 新领域缺标签，少数类稀缺且特征受扰 | 让少数类参与学习，维持类间可分性 | 配对损失与局部一致性 | 相同采样、噪声与骨干下替换损失 | 联合消融只支持联合贡献 |
-| 所有可选视图在某些环境都困难 | 区分共同困难与换权后可能弥补的差距 | 比较共享损失与各环境参考值 | 固定字典和样本，分别比较均值、最坏风险与参考损失准则 | 经验参照下的相对差距，未必是可消除损失 |
-| 人工容量固定 | 判别收益是否覆盖实际可检查的样本 | 在给定预算下评估召回 | 同批样本、相同数量、同一分母 | 覆盖收益，工时和下游干预需另测 |
+从真实的研究诊断、理论分析或已有研究引出设计原则，随后说明原则如何落实为模型操作。每项核心设计都有明确用途；通用组件简写，论文新提出的关系和协同过程展开写。
 
-不要把每条缺口机械配成一个模块。一个问题可能需要两个协同机制，一项缺口也可能只需要一种评价。
+## 2. 让章节围绕同一问题推进
 
-## 组织正文
+- **引言。** 用具体情境或简洁例子引出决策困难。按不同层次评价相关研究，将本文设计需要与研究问题相连。
+- **理论与设计依据。** 围绕影响决策的关键关系组织分析。先交代分析对象和条件，再给出性质、命题或经验诊断，接着解释其对应的设计选择。
+- **方法概述。** 先说模型如何完成主要任务，再交代各部分的输入、输出和协作顺序。图示和文字使用相同名称，以一句清楚的目的描述引出每个核心模块。
+- **方法展开。** 接住上一步输出，解释下一操作如何使用它。将公式放在该操作的叙述中，公式后的 where 定义新增量。算法设计与符号表同步。
+- **实验。** 主要比较回应总体设计目标，消融解释各设计选择，敏感性和情境比较展示规律。结果段先报告发现，再联系机制与管理问题。
+- **讨论。** 提炼设计知识怎样帮助理解采用、配置、采集、协调或维护等决策。回到引言情境，将技术结果组织为可理解的管理认识。
 
-1. **引言。** 从一个具体操作情境进入。写出信息为何在决策时不可见、收到的数据为何失真或组织为何不能采取理想动作。挑一个同一对象在条件变化后解释发生分歧的例子。让例子预告一个后文图表能检验的问题。把现有研究按解决了哪部分困难分组，在组间交代仍然需要的能力。
-2. **研究问题。** 先写“在条件 C 下，如何保持能力 D”，再写“这种能力如何改变可观测决策结果 Y”。两问可合并。若因果效果、真实成本或人工流程未识别，将问题收窄到已测指标。避免把算法名称、指标名与业务动作当同一件事。
-3. **设计依据。** 先交代某项性质或经验异常为何关键，再给出理论条件。把定理中模型可控制的量、不可控项、可用近似和后续检验分别说清。理论提供设计动机不等于理论唯一推出该架构。没有定理时可用反例、诊断或已有研究支持。
-4. **Overview。** 写清谁对什么对象做哪项决定，当时能访问何种信息。随后概括若干相互依赖的设计选择，最后接图、数据流、训练或冻结顺序。与引言分工，省去重复的行业背景。
-5. **方法展开。** 从刚获得的输出引到其尚未解决的判断，解释选用该操作的理由，再给符号和公式。注明参数共享还是逐样本变化、训练和验证各用哪些数据。标准组件少写，设计差异多写。先讲如何形成分数，另讲分数如何被使用。
-6. **实验。** 在结果前指出哪个对照有判别力。总比较衡量收益，模块对照检验设计选择，压力测试辨别边界，跨骨干和业务口径回答适用性。只采用实际存在的层次。总体与分组相反时主动写出例外。不要用一张总表证明每个机制。
-7. **讨论与结论。** 由证据回到采用、采集、复核或维护等具体选择。交代何时值得改、何时收益小、还应观察什么。结论压缩模块清单，强调从设计中学到的规律及一项改变使用方式的边界。未来研究从尚未观测的量或放松的假设推出可检验设计。
+## 3. 综述小节末连接 gap 与设计响应
 
-## 同一研究里区分三类句子
+按所需能力或问题层次划分研究流，例如信息表示、反馈利用与任务分配。每节先综合已有进展，再指出本稿情境中的具体 gap，最后接到真实的设计任务。小节之间形成递进关系，模块与 gap 的对应按研究本身组织。
 
-> When a claim first appears, a platform has access to its text and image but little evidence about how readers will respond. This timing constraint limits which signals can enter the detector.
+原创收束示例：
 
-> The two predictors may still disagree after adaptation. We therefore examine whether the pattern of disagreement helps identify cases in which a separate assessment is useful.
+> These approaches provide useful estimates of task urgency, which support prioritization within each decision period. Their common focus is the quality of the current estimate. The interaction between urgency estimation and subsequent feedback forms the next design question. We address this interaction through a shared update process, where the information obtained from completed tasks informs the next allocation.
 
-> At a fixed review volume, the additional cases reaching moderators indicate a gain in coverage. Estimating the staffing implications also requires the time spent on each case.
+## 4. 写清机制之间的衔接
 
-这些是不同位置的原创示例。只有模型确实涉及相应机制时才采用。纯推导段无需每段插入一条运营意义。
+用同一对象贯穿相邻阶段，说明它从表示、估计到决策中的作用变化。-ing 短语连接伴随处理，which/where 从句补充模块关系和决策情境。
 
-## 方法论文的替代结构
+原创方法衔接示例：
 
-若贡献是经验诊断，可先建立异常，再排除竞争解释，用干预或受控比较检验解释，最后讨论如何分配相同资源。若贡献是方法评述，优先区分研究目的、有效性威胁及其对策。不要为贴近设计科学凭空添加模型。
+> The representation module produces a shared encoding, which groups requests with similar requirements. Specifically, the priority layer combines this encoding with recent feedback. Then, the allocation layer uses the resulting scores to distribute the available capacity, balancing demand across service categories.
+
+写结果解释时沿该机制返回研究问题。将技术分析、具体发现和管理含义分别放在各自最有效的位置，使论文保持连贯的研究故事。

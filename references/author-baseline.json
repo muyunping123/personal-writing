@@ -1,0 +1,438 @@
+{
+  "author": "baseline",
+  "label": "学术写作基线",
+  "revision": 3,
+  "sources": {
+    "source-01": {
+      "kind": "instruction",
+      "work": "legacy-work-01",
+      "locator": "既有长期修改要求；全文衔接、目的先行与逐段交付。"
+    },
+    "source-02": {
+      "kind": "instruction",
+      "work": "legacy-work-01",
+      "locator": "既有特定稿件的任务定义要求；仅提炼研究问题与评价目标的对应。"
+    },
+    "source-03": {
+      "kind": "instruction",
+      "work": "legacy-work-01",
+      "locator": "既有正文修改要求；研究动机、方法概述与推导说明。"
+    },
+    "source-04": {
+      "kind": "instruction",
+      "work": "legacy-work-02",
+      "locator": "既有选题与研究问题要求；管理决策价值、理论解释与可行研究。"
+    },
+    "source-05": {
+      "kind": "instruction",
+      "work": "legacy-work-03",
+      "locator": "既有方法研究要求；问题诊断、信息条件与比较设计。"
+    },
+    "source-06": {
+      "kind": "instruction",
+      "work": "legacy-work-04",
+      "locator": "既有方法版本修改要求；按有效方法组织正文。"
+    },
+    "source-07": {
+      "kind": "instruction",
+      "work": "legacy-work-05",
+      "locator": "既有管理案例修改要求；情境、组织原因、方案比较与原版式。"
+    },
+    "source-08": {
+      "kind": "reference",
+      "work": "legacy-work-05",
+      "locator": "既有案例参考材料；仅用作管理写作结构参考。"
+    },
+    "source-09": {
+      "kind": "draft",
+      "work": "corpus-02",
+      "locator": "既有匿名稿件 C02 的来源记录；与本轮 C02 复核计作同一 work。"
+    },
+    "source-10": {
+      "kind": "draft",
+      "work": "legacy-work-07",
+      "locator": "既有匿名稿件的摘要、概述与方法段记录；本轮未复核其全文。"
+    },
+    "source-11": {
+      "kind": "draft",
+      "work": "corpus-01",
+      "locator": "既有匿名稿件 C01 的来源记录；与本轮 C01 复核计作同一 work。"
+    },
+    "source-12": {
+      "kind": "published",
+      "work": "legacy-work-09",
+      "locator": "既有发表样本的摘要、引言与章节节选记录；本轮未重新读取发表全文。"
+    },
+    "source-13": {
+      "kind": "published",
+      "work": "legacy-work-10",
+      "locator": "既有发表样本的公开摘要记录；本轮未重新读取发表全文。"
+    },
+    "source-14": {
+      "kind": "published",
+      "work": "legacy-work-11",
+      "locator": "既有发表样本的公开摘要记录；仅供既有写作归纳。"
+    },
+    "source-15": {
+      "kind": "note",
+      "work": "corpus-01",
+      "locator": "既有研究版本演变与写作笔记；辅助材料，不增加独立作品数。"
+    },
+    "source-16": {
+      "kind": "note",
+      "work": "legacy-work-03",
+      "locator": "既有方法试验总结；辅助材料，不作为已发表样本。"
+    },
+    "source-17": {
+      "kind": "reference",
+      "work": "legacy-work-12",
+      "locator": "既有体裁参考材料；不作为个人风格的独立作者证据。"
+    },
+    "source-18": {
+      "kind": "instruction",
+      "work": "corpus-01",
+      "locator": "既有结果段修改要求；总体比较、差异解释与表图衔接。"
+    },
+    "source-19": {
+      "kind": "instruction",
+      "work": "corpus-01",
+      "locator": "既有引言与方法概述修改要求；研究问题、理论和设计衔接。"
+    },
+    "source-20": {
+      "kind": "note",
+      "work": "legacy-work-01",
+      "locator": "既有生成式写作笔记；非独立作者样本。"
+    },
+    "instruction-current": {
+      "kind": "instruction",
+      "work": "shared-style-refinement",
+      "locator": "维护者本次明确的长期要求；匿名共享、通用与体裁分层、禁止防御性写作、句式及过渡、缩写、符号表与综述收束。"
+    },
+    "corpus-01-reading": {
+      "kind": "draft",
+      "work": "corpus-01",
+      "locator": "匿名稿件 C01；实际复核摘要、引言、综述、理论、方法、符号表、实验与管理启示；详见 source-notes.md。"
+    },
+    "corpus-02-reading": {
+      "kind": "draft",
+      "work": "corpus-02",
+      "locator": "匿名稿件 C02；实际复核摘要、引言、综述、方法、符号表与实验讨论；详见 source-notes.md。"
+    }
+  },
+  "rules": {
+    "open": {
+      "genre": "all",
+      "state": "active",
+      "text": "从具体研究情境、决策对象与现实约束展开问题，让读者看清研究选择的实际意义；理论导向稿也可从清楚的理论问题进入。随后把问题推进到可处理的研究目标。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "purpose": {
+      "genre": "all",
+      "state": "active",
+      "text": "解释关键步骤时先写目的，再写操作与作用。用 we 表达研究选择，用模块名表达计算动作，用结果或条件引出推断；保持清楚的主语与主要动词。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "question": {
+      "genre": "all",
+      "state": "active",
+      "text": "围绕一个清楚的核心研究问题组织全文；分问题来自核心问题的必要组成，依次对应贡献、方法与结果。",
+      "sources": [
+        "source-04",
+        "source-01",
+        "source-10"
+      ]
+    },
+    "handoff": {
+      "genre": "all",
+      "state": "active",
+      "text": "承接上一段已经引入的对象，将其接到本段的分析目标或操作。让概念和研究动作形成递进，过渡句只补足这一关系。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "foreshadow": {
+      "genre": "all",
+      "state": "active",
+      "text": "用引言情境、例子或概念图预告后文真正回答的研究问题，在结果和讨论中回到同一维度，形成完整的研究故事。",
+      "sources": [
+        "source-01",
+        "source-12",
+        "source-11",
+        "source-09",
+        "instruction-current"
+      ]
+    },
+    "syntax": {
+      "genre": "all",
+      "state": "active",
+      "text": "混用 -ing 短语与 which、where 从句，后两类合计略占多数。which 解释对象、机制与后果，where 说明情境或符号含义，-ing 说明过程、方式与直接后果。按自然语义安排，主句清楚，避免多层套接；不预设机械比例。",
+      "sources": [
+        "instruction-current",
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "exception": {
+      "genre": "all",
+      "state": "active",
+      "text": "结果中存在实质性差异时，直接报告对应情境、变化与解释，将其纳入主要发现的组织。删除机械追加的限制语和自我削弱尾句。",
+      "sources": [
+        "instruction-current",
+        "source-18"
+      ]
+    },
+    "scope": {
+      "genre": "all",
+      "state": "active",
+      "text": "依据当前有效方法和全文问题写作；局部修订保持范围、术语、数字、公式与引用键。连续润色直接给可替换正文，仅简要解释实质结构变化。",
+      "sources": [
+        "source-01",
+        "source-03",
+        "source-06"
+      ]
+    },
+    "result-order": {
+      "genre": "all",
+      "state": "active",
+      "text": "围绕比较问题组织结果：主要发现与相关量值、表图定位、机制解释、情境含义。跨条件差异按其对研究问题的解释作用展开，保留实际数据与单位。",
+      "sources": [
+        "instruction-current",
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "anti-defensive": {
+      "genre": "all",
+      "state": "active",
+      "text": "严格禁止防御性写作：删除为了预先回应假想质疑而添加的免责、口径堆砌、核验门闸，以及“是什么而不是什么”“X 无法说明 Y”“有待更多证据”等模板。直接写已有事实、发现与机制；必要假设放在方法，材料缺项作为正文外的简短编辑待办。",
+      "sources": [
+        "instruction-current"
+      ]
+    },
+    "transition-phrases": {
+      "genre": "all",
+      "state": "active",
+      "text": "按语义选择句间引导：In particular 聚焦，Specifically 具体化，Then 推进步骤，In this case 承接情境，As a result 引出结果；适量使用介词短语和副词，同时承接实际研究对象。",
+      "sources": [
+        "instruction-current",
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "transition-position": {
+      "genre": "all",
+      "state": "active",
+      "text": "Therefore、However、Thus 一般置于句首，突出推理或转折；整句表达对应逻辑关系，避免仅为装饰添加连接词。",
+      "sources": [
+        "instruction-current"
+      ]
+    },
+    "acronyms": {
+      "genre": "all",
+      "state": "active",
+      "text": "缩写在摘要首次出现写完整名称及括号缩写，在正文首次出现重新展开；两个区域分别管理，此后保持缩写形式与大小写一致。独立图表按阅读需要补充定义。",
+      "sources": [
+        "instruction-current"
+      ]
+    },
+    "notation-table": {
+      "genre": "all",
+      "state": "active",
+      "text": "凡有形式化符号，实际制作符号表，覆盖符号、含义、类型或维度、取值域或单位及首次位置；与公式和首次定义保持一致。纯定性论文按实际术语组织，不虚构数学符号。",
+      "sources": [
+        "instruction-current",
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "review-close": {
+      "genre": "all",
+      "state": "active",
+      "text": "每个文献综述小节末尾完成领域进展的综合与评述、具体研究 gap、本文对应响应。以文献内容确定 gap，并让回应指向本稿实际研究问题、机制或设计。",
+      "sources": [
+        "instruction-current",
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "paragraph-focus": {
+      "genre": "all",
+      "state": "active",
+      "text": "每段围绕一项论证任务展开，先用主题句定位，再以机制、文献或结果推进；段尾把已得到的结论接到下一项分析。相邻句优先使用已知对象承接新信息。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "term-consistency": {
+      "genre": "all",
+      "state": "active",
+      "text": "让研究问题、gap、贡献、模块和实验采用一致的核心术语；避免把同一对象不断换名。首次命名说明概念与作用，随后沿用简明称谓。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "citation-position": {
+      "genre": "all",
+      "state": "active",
+      "text": "把引文放在其支持的具体研究进展、方法或发现后；综述按研究思路综合，不将一串作者与文献罗列作为段落主线。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "formula-explain": {
+      "genre": "all",
+      "state": "active",
+      "text": "对正式模型按目的或动作、公式、where 符号解释、研究作用的顺序展开；已有定义不重复堆叠，每个公式推进一项实际论证。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "contribution-match": {
+      "genre": "all",
+      "state": "active",
+      "text": "贡献段逐项对应前文提出的 gap，说明完成的研究动作及其价值；方法概述和实验组织沿用这套对应关系。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "case-choice": {
+      "genre": "management",
+      "state": "active",
+      "text": "在管理案例中确定业务情境、组织层级和决策对象；连贯说明外部压力、内部能力与组织原因，依据材料推进到方案选择，并保持用户指定版式。",
+      "sources": [
+        "source-07",
+        "source-08"
+      ]
+    },
+    "case-compare": {
+      "genre": "management",
+      "state": "active",
+      "text": "战略或决策方案比较围绕相同情境中的行动、资源投入、预期结果与机会成本展开，解释关键条件如何改变方案吸引力。",
+      "sources": [
+        "source-07",
+        "source-08"
+      ]
+    },
+    "decision": {
+      "genre": "management",
+      "state": "active",
+      "text": "围绕决策者、可选行动、目标和组织约束界定研究问题；用机制解释或策略关系说明研究发现如何改变管理判断。",
+      "sources": [
+        "source-04",
+        "source-14",
+        "source-13"
+      ]
+    },
+    "editorial": {
+      "genre": "management",
+      "state": "active",
+      "text": "在案例与管理讨论中连贯组织材料、问题判断、原因机制和战略含义；让建议明确对应行动主体、组织条件和已有发现。",
+      "sources": [
+        "source-07",
+        "source-08",
+        "instruction-current"
+      ]
+    },
+    "bridge": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "把管理情境转换为具体设计要求，说明约束如何改变输入、任务、目标、信息结构或评价；再引出满足这些要求的计算能力。",
+      "sources": [
+        "source-01",
+        "source-12",
+        "source-10"
+      ]
+    },
+    "decompose": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "按证据来源、信息粒度或异质性解释任务分解，再说明模块协同和信息传递。按当前问题选择设计组件，每个组件有清楚的作用。",
+      "sources": [
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "theory": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "用理论关系解释关键设计选择，将可调整的量对应到模块、目标或参数，再用相关实验回答该设计问题。",
+      "sources": [
+        "source-01",
+        "source-09",
+        "source-11",
+        "source-10"
+      ]
+    },
+    "design-evidence": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "让引言图、理论分析、方法概述和评价围绕同一研究问题展开。概述先写输入、模块作用与输出关系，再展开必要名称和细节。",
+      "sources": [
+        "instruction-current",
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "decision-evaluation": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "按实际管理任务解释评价结果，将性能变化对应到采用情境、资源配置或行动选择；管理启示从已有发现推导具体可执行动作。",
+      "sources": [
+        "instruction-current",
+        "corpus-01-reading",
+        "corpus-02-reading"
+      ]
+    },
+    "model": {
+      "genre": "algorithm",
+      "state": "active",
+      "text": "先定义数学对象、任务、可用信息和要解决的方法瓶颈，再给设计原理。涉及在线、迁移或持续学习时，在问题设定中说明时间顺序与信息条件。",
+      "sources": [
+        "source-05",
+        "source-06"
+      ]
+    },
+    "protocol": {
+      "genre": "algorithm",
+      "state": "active",
+      "text": "实验围绕方法目标与关键设计选择组织，比较条件清楚且与研究问题一致。按任务需要安排主要性能、机制消融、敏感性和效率分析。",
+      "sources": [
+        "source-05",
+        "source-16",
+        "instruction-current"
+      ]
+    },
+    "proof": {
+      "genre": "algorithm",
+      "state": "active",
+      "text": "推导先定位要研究的量，随后给条件、关键关系与结论，最后解释结论对应的算法设计含义。正式证明与直观解释保持对应。",
+      "sources": [
+        "source-03",
+        "source-06",
+        "source-11"
+      ]
+    },
+    "ablate": {
+      "genre": "algorithm",
+      "state": "active",
+      "text": "消融围绕设计选择提出比较问题，依次报告相关量值和机制解释；参数分析解释参数控制的过程与变化趋势，效率分析对应实际计算步骤。",
+      "sources": [
+        "source-18",
+        "source-11",
+        "instruction-current"
+      ]
+    }
+  }
+}

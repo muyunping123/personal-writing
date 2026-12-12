@@ -1,34 +1,37 @@
-# 管理类 | 先解释要做的选择，再界定证据能改变什么
+# 管理类：以组织问题、解释机制与决策为主线
 
-将主要贡献定位为解释组织现象、比较可执行方案或说明决策条件。在存在模型时说明其测量、预测或分析作用。不要让估计工具替代研究问题。跟随当前稿件在以下路径中选取，不强求全部出现。
+先应用 [通用初稿与语言](craft.md) 的句式、过渡、缩写、符号表与综述收束要求。本文件补充管理类论文的研究组织方式。
 
-## 从初稿开始
+## 1. 从具体管理问题进入
 
-- **提出决策。** 在开头一段落实主体、分析单位、时点、可行动作及其机会成本。用一项反常事实或冲突推进，例如收入相近的项目占用的现场资源不同。注明是事实、假设还是为说明而设的例子。行业变化只保留会改变选择的部分。
-- **界定机制。** 把外部压力、可观测后果、企业内部约束、潜在组织原因分开。举出至少一种会产生同一现象、却引向不同决策的解释。让下一段交代什么资料能区分它们。组织层结论须与数据层级相符。
-- **写理论贡献。** 清楚交代已有解释在哪些条件下成立、哪种条件改变了预期、读者因此能区别哪两种过去容易混淆的情形。不要把“本文首次研究某行业”单列为理论贡献。
-- **写管理含义。** 让负责人据哪种观察选择什么动作、放弃什么、遇到何种条件需要改选。机制缺少识别时使用条件句。结论应回答最初的决策，展示最可能改变答案的未知量。
+用决策主体、研究对象和实际取舍开篇。例如，组织在提升现有服务质量与扩大服务范围之间分配资源，两种选择的收益随业务条件变化。行业背景沿这一取舍展开，尽早提出论文要回答的管理问题。
 
-## 按证据设计段落
+沿“现象—机制—研究问题—分析—发现—管理含义”推进。理论贡献体现为解释关系、作用机制或决策条件的推进；方法介绍服务于该贡献。保持构念、分析单位和管理主体在各章节中的一致性。
 
-**实证管理 / IS。** 从构念、分析单位、作用路径到竞争解释。为理论假设写明变化方向、时间先后和可证伪的边界。交代构念与观测量如何对应，尤其注意跨期口径、预测分数充当测量值、反馈延迟与样本选择。报告效应大小、单位和不确定性。若要给出因果解释，注明比较对象和反事实如何构造、识别依赖的假设及其威胁。预测、描述、关联可以有独立价值。
+## 2. 按研究类型组织初稿
 
-**决策建模 / 运营。** 说明可选动作、决策顺序、信息集、目标与可行集。解释哪一项约束实际产生取舍，给出条件、比较静态或阈值如何改变决策。将情景假设和观察数据分清。不要把最优解的存在扩写成企业采纳后的效果。
+| 研究类型 | 段落主线 | 适合突出的位置 |
+|---|---|---|
+| 实证管理与信息系统 | 构念关系、作用机制、理论预期、研究设计、主要发现 | 理论段说明机制，方法段集中交代测量和识别设计，结果段解释主要效应与差异 |
+| 解析决策与运营建模 | 决策顺序、目标、资源约束、模型性质、决策规律 | 用命题、阈值或比较静态展示管理选择怎样随条件变化 |
+| 案例与战略研究 | 业务问题、组织原因、方案比较、战略选择、实施安排 | 用案例材料串联判断，分析框架围绕具体问题各自发挥作用 |
 
-**案例 / MBA。** 先定组织与区域口径、证据来源、调研对象与时间。访谈、专家评分、财务台账、公开披露与情景估计分列。PEST、五力、IFE/EFE、SWOT 仅在各自解决不同问题时出现。核查权重及分母。以相同时间窗、资源上限和口径比较可行方案，必要时做投入产出和敏感性分析。解释为什么放弃次选方案。实施建议落在责任人、资源、观察期、触发改选的指标。没有数据时给测算式、需要的字段或待检验判断。
+实证稿用理论逻辑引出假设，结果解释回到同一机制。解析稿将关键假设和符号放入模型定义，以简洁叙述解释命题的管理含义。案例稿将背景、诊断和行动串成故事，避免工具和框架逐项堆列。
 
-## 让过渡改变读者理解
+## 3. 综述评述落到解释或决策 gap
 
-泛写法 “The firm faces intense competition and should pursue high-quality growth.” 只给立场。可在案例所给事实支持下写成下例。
+每节结束时，综合该流派对现象的解释，提炼其共同侧重，再提出本文关注的机制、构念关系、情境或决策 gap。引入另一流派时说明它补充了哪一层解释，最后将这些 gap 汇成本文的核心问题。
 
-> The regional team can use its available staff to improve service at existing sites or to take on additional contracts. A comparison based on revenue alone leaves out the travel time required to serve more dispersed properties. We therefore compare the alternatives in terms of contribution per staff hour and examine how the choice varies with site density.
+原创收束示例：
 
-中文初稿示范，场景为假设，动作与证据要随原稿调整。
+> Existing studies connect workload distribution with service quality, explaining how task concentration changes employee performance. In particular, they focus on how work is assigned within a stable service area. An open question concerns workload allocation during geographic expansion, where travel requirements enter the staffing decision. We examine how service coverage changes the relationship between staff effort and service quality.
 
-> 同样的收费压力，可能来自客户支付能力变化，也可能来自服务纠纷积压。前一种情形会影响新项目的准入条件，后一种则关系到现有团队如何分配工时。要区分这两种解释，需要把欠费记录与投诉处理记录按项目和月份对应起来。
+## 4. 从发现自然过渡到管理含义
 
-**从指标回到机制。** 有限容量下若只观察到送审覆盖率提高，就陈述同量审核覆盖更多目标样本。若要讨论节省工时，需额外观察单案耗时和复审负担，或比较同等覆盖下的工作量。把这一步写成可实施的研究设计。
+先给研究形成的认识，再说明它如何帮助管理者理解情境、选择方案或分配资源。使用具体主体、动作与触发条件，优先解释核心取舍。把实施细节放在需要它的章节，避免在每个结果段附加操作清单。
 
-## 交稿前
+原创过渡示例：
 
-确认问的是哪个主体的哪项选择，数据覆盖的是哪个主体，结论落在哪个主体。把“谁都可以做”的启示改成带条件的行动。若稿件以理论解释为目的，优先写构念、识别与边界，省去无关的实施清单。
+> The comparison links service density with the return on additional staffing, which gives managers a basis for choosing where to expand capacity. Therefore, the expansion decision can follow the distribution of demand across locations. In this case, the organization concentrates new resources in areas where additional staff can serve several nearby requests.
+
+中文行文同样先交代问题与作用机制，再推进判断。保留规范标题层级、构念名称和研究对象的称谓，使用具体的“选择、分配、调整、解释、比较”等动词。
