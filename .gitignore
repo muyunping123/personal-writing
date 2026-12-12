@@ -12,3 +12,5 @@ scratch/
 .env
 .env.*
 !.env.example
+
+.personal-writing/
