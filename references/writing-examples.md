@@ -108,3 +108,29 @@
 > A useful extension is to study sequential information sharing across teams. In that setting, an early update can change both the current allocation and the information collected in the next period. A longitudinal design could examine how these feedback effects shape coordination over time, connecting the timing of information sharing to cumulative service performance.
 
 先清楚写出当前发现、作用机制与实际意义。后续研究提出新的对象、条件或研究设计，继续推进论文已经建立的问题。
+
+<a id="decision-example"></a>
+
+## 11. 贯穿式示例：同一组报名记录，两种排课结果
+
+以下为虚构算例。社区中心有两个时段，每个时段可开一门课，能容纳该课全部报名者。三门课 A、B、C 各有 8、7、6 人报名。A 与 B 有 6 名共同报名者，C 与另外两门课都没有重合。仅观察报名记录和排课方案。
+
+**引言：让一个选择暴露两种目标的分歧。**
+
+> A community center can offer two of three workshops. The two most popular workshops attract eight and seven registrations, yet six people have signed up for both. The third workshop attracts six people who appear on neither list. Which pair should the center offer if it wants to reach the largest number of residents?
+
+**方法：交代目标怎样改变操作。**
+
+> We compare two scheduling rules. The first selects the two workshops with the highest registration counts. The second counts each resident once across the two lists in each feasible pair and selects the pair with the largest combined reach.
+
+**结果：先交代共同选择，再解释变化来自哪里。**
+
+> Both schedules include A. Pairing it with B accounts for 15 registrations from nine residents, whereas pairing it with C accounts for 14 registrations from 14 residents. Switching from B to C therefore gives five additional residents a place in the schedule.
+
+**讨论：从同一差异说明机制与行动条件。**
+
+> Overlap determines how much a second workshop adds to the reach of the first. In this example, B adds just one resident to the eight already covered by A. When the center seeks to serve more distinct residents, the coordinator can use the overlap between lists to compare schedules before assigning the two slots.
+
+核对：A 与 B 覆盖 8 + 7 − 6 = 9 人，A 与 C 覆盖 14 人，B 与 C 覆盖 13 人。算例说明排课覆盖人数如何变化。若要研究实际出席，需要另外观察签到记录。
+
+**换一种体裁，改变问题的落点。** 管理稿可问“人次和人数分别服务于什么目标”；交叉稿要交代报名记录如何经过去重进入排课规则；算法稿须说明比较的是单门课的分数还是可行组合的目标值。这里枚举了三个组合，只能据此判断本例的最佳组合。

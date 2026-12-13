@@ -34,3 +34,15 @@
 > The representation module produces a shared encoding, which groups requests with similar requirements. Specifically, the priority layer combines this encoding with recent feedback. Then, the allocation layer uses the resulting scores to distribute the available capacity, balancing demand across service categories.
 
 写结果解释时沿该机制返回研究问题。将技术分析、具体发现和管理含义分别放在各自最有效的位置，使论文保持连贯的研究故事。
+
+## 5. 交代理论如何进入设计
+
+理论在设计之前时，从管理机制推出需要满足的约束，指出哪一个可控量由此进入目标或规则。方法先提出时，从已经定义的操作出发，说明分析证明了什么性质、需要哪些条件。两条路径可以共存：前者解释为什么考虑某项关系，后者说明采用这项操作能得到怎样的数学保证。
+
+## 6. 从模型信号追踪到实际行动
+
+沿同一对象说明模型输出、业务规则和最终处理。分数进入前列、获得名额、实际完成处理是三个事件。图中标注、表格计数和正文谓语应明确对应所观察的事件。
+
+比较资源配置时，分别核对预算上限与实际用量。若两个方案都允许十个名额，实际只使用七个和九个，就按相同上限、不同用量报告。若用量也一致，再比较谁被优先处理、谁被遗漏。预期数量和实际数量分开报告。
+
+讨论可从同一项差异引出两层含义：先说明它补充了原有理论关系的哪个条件，再说明管理者在该条件下可调整的采集、筛选或配置动作。案例放在需要解释行动变化的位置。见[贯穿式示例](writing-examples.md#decision-example)。

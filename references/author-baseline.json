@@ -1,7 +1,7 @@
 {
   "author": "baseline",
   "label": "学术写作基线",
-  "revision": 3,
+  "revision": 4,
   "sources": {
     "source-01": {
       "kind": "instruction",
@@ -117,6 +117,61 @@
       "kind": "draft",
       "work": "corpus-02",
       "locator": "匿名稿件 C02；实际复核摘要、引言、综述、方法、符号表与实验讨论；详见 source-notes.md。"
+    },
+    "corpus-03": {
+      "kind": "published",
+      "work": "corpus-03",
+      "locator": "C03，摘要和情境图、综述收束、分层比较与参数分析。"
+    },
+    "corpus-04": {
+      "kind": "published",
+      "work": "corpus-04",
+      "locator": "C04，情境中的不同评价标准、分阶段处理及参数两端的含义。"
+    },
+    "corpus-05": {
+      "kind": "published",
+      "work": "corpus-05",
+      "locator": "C05，中文摘要、错误代价与决策结果的解释。"
+    },
+    "corpus-06": {
+      "kind": "published",
+      "work": "corpus-06",
+      "locator": "C06，参与者目标、判断依据和个案比较。"
+    },
+    "edit-01": {
+      "kind": "draft",
+      "work": "revision-set-a",
+      "locator": "修订组 A，引言动机图、论证顺序、策略比较及图文对应。"
+    },
+    "edit-02": {
+      "kind": "draft",
+      "work": "revision-set-b",
+      "locator": "修订组 B，理论用途、正文与附录分工、实验分组与局部替换。"
+    },
+    "edit-03": {
+      "kind": "draft",
+      "work": "revision-set-c",
+      "locator": "修订组 C，目标与贡献的分工、引文插入、方法对照与讨论。"
+    },
+    "edit-04": {
+      "kind": "draft",
+      "work": "corpus-06",
+      "locator": "修订组 D，定义的实际含义、分析目的与句段拆分。与同主题发表材料合并计数。"
+    },
+    "edit-05": {
+      "kind": "draft",
+      "work": "revision-set-e",
+      "locator": "修订组 E，实例证据与改进决策的衔接。仅采用明确修订要求。"
+    },
+    "edit-06": {
+      "kind": "draft",
+      "work": "revision-set-f",
+      "locator": "修订组 F，案例主题收束、关键词与中文否定式表达。"
+    },
+    "edit-07": {
+      "kind": "draft",
+      "work": "revision-set-g",
+      "locator": "修订组 G，任务形式化和实验设计的对应关系。"
     }
   },
   "rules": {
@@ -432,6 +487,228 @@
         "source-18",
         "source-11",
         "instruction-current"
+      ]
+    },
+    "contrast-in-context": {
+      "genre": "all",
+      "state": "active",
+      "text": "用案例引出问题时，先让读者按常规依据作出一次判断。再补入一项原先忽略的差异，说明哪个对象或哪一步的选择会改变。",
+      "sources": [
+        "corpus-03",
+        "corpus-04",
+        "edit-01"
+      ]
+    },
+    "aim-and-finding": {
+      "genre": "all",
+      "state": "active",
+      "text": "多个缺口并存时，目标写要比较或解释的问题，贡献按相同顺序写已得到的关系、方法或发现。两处各推进一步，不重复介绍模型。",
+      "sources": [
+        "corpus-04",
+        "edit-01",
+        "edit-03"
+      ]
+    },
+    "abstract-turn": {
+      "genre": "all",
+      "state": "active",
+      "text": "摘要用一句具体困难说明关键操作的必要性。分阶段方法点明上一阶段为下一阶段提供什么，收尾用与困难直接相关的发现作答。",
+      "sources": [
+        "corpus-03",
+        "corpus-04",
+        "corpus-05",
+        "corpus-06"
+      ]
+    },
+    "integrate-evidence": {
+      "genre": "all",
+      "state": "active",
+      "text": "为综述补入新文献时，先找它支持或修正的命题，把证据融入对应段落并检查原先的评述。新文献引出独立问题时再另起段落。",
+      "sources": [
+        "corpus-03",
+        "edit-01",
+        "edit-03"
+      ]
+    },
+    "transition-basis": {
+      "genre": "all",
+      "state": "active",
+      "text": "沿用上个情境可用 In this case，改换比较维度可用 With respect to，指出判断依据可用 According to。写发现时也可直接以发生变化的对象作主语。",
+      "sources": [
+        "corpus-03",
+        "corpus-04",
+        "corpus-06"
+      ]
+    },
+    "purposeful-cross-reference": {
+      "genre": "all",
+      "state": "active",
+      "text": "提到下文的分析时写清它要检验的判断。目的、做法与推论挤在一句时，按论证动作拆句，用上一句的结果承接下一句。",
+      "sources": [
+        "edit-01",
+        "edit-03",
+        "edit-04"
+      ]
+    },
+    "preserve-negation": {
+      "genre": "all",
+      "state": "active",
+      "text": "删去修辞性否定对照时，改写为各项作用或具体取舍。保留会改变事实的否定，如无显著差异、不可行条件和排除范围。",
+      "sources": [
+        "edit-01",
+        "edit-04",
+        "edit-06"
+      ]
+    },
+    "parallel-alternatives": {
+      "genre": "all",
+      "state": "active",
+      "text": "比较几种方案时，从共同起点切入，写明哪个动作不同、哪些对象因此得到不同处理。只对确实相同的条件使用 held fixed 等表达。",
+      "sources": [
+        "corpus-06",
+        "edit-01",
+        "edit-03"
+      ]
+    },
+    "illustration-and-observation": {
+      "genre": "all",
+      "state": "active",
+      "text": "解读动机图时，指明关键对照及其与问题的关系。区分示意流程、条件推论和实测差异；改图后同步检查面板、图注及正文指向。",
+      "sources": [
+        "corpus-03",
+        "edit-01",
+        "edit-03"
+      ]
+    },
+    "adapt-a-passage": {
+      "genre": "all",
+      "state": "active",
+      "text": "仿写范段时保留句子的用途、顺序和详略，研究对象、数据、比较条件和结论逐项取自当前稿。就近补足必要的承接。",
+      "sources": [
+        "edit-02",
+        "edit-03",
+        "edit-04"
+      ]
+    },
+    "levels-of-comparison": {
+      "genre": "all",
+      "state": "active",
+      "text": "按比较目的区分独立参照方法与接入组件的骨干模型。移除模块检验整体作用，替换其内部机制检验作用来源，结论与实际比较层次一致。",
+      "sources": [
+        "corpus-03",
+        "edit-02",
+        "edit-03"
+      ]
+    },
+    "parameter-path": {
+      "genre": "all",
+      "state": "active",
+      "text": "当参数两端确实对应简化方法时，先解释两端保留的机制，再过渡到中间区间的变化。区分验证集选值、观测峰值和理论最优。",
+      "sources": [
+        "corpus-03",
+        "corpus-04"
+      ]
+    },
+    "proof-placement": {
+      "genre": "all",
+      "state": "active",
+      "text": "正文保留核心推导所需的条件、关键中间量及其用途。把辅助计算移至附录时，在主文指出哪一步依赖附录中的哪一结果。",
+      "sources": [
+        "edit-01",
+        "edit-02",
+        "edit-07"
+      ]
+    },
+    "tex-prose": {
+      "genre": "all",
+      "state": "active",
+      "text": "新写可替换的 LaTeX 正文时，默认一个自然段占一行源码，段间留空行。编辑既有文件时尊重原排版，保留注释、宏、公式和表格的换行。",
+      "sources": [
+        "edit-02",
+        "edit-03"
+      ]
+    },
+    "proxy-and-outcome": {
+      "genre": "management",
+      "state": "active",
+      "text": "评价决策时区分可观测的代理指标与执行后关心的结果。说明二者分别服务于谁、何时会导向不同选择；尚未测量的收益写作研究动机。",
+      "sources": [
+        "corpus-04",
+        "corpus-05",
+        "corpus-06"
+      ]
+    },
+    "case-priority": {
+      "genre": "management",
+      "state": "active",
+      "text": "用一项具体线索串起案例中的判断标准和行动优先级。案例范围收窄后，核对标题、关键词与建议是否仍指向同一问题。",
+      "sources": [
+        "corpus-06",
+        "edit-05",
+        "edit-06"
+      ]
+    },
+    "role-of-theory": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "若理论指导设计，写明可控量如何导出操作；若理论解释既有方法，说明操作在何种条件下具有何种性质。区分管理机制与数学保证。",
+      "sources": [
+        "corpus-04",
+        "edit-01",
+        "edit-02"
+      ]
+    },
+    "score-to-action": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "第一次把模型输出用于业务讨论时，写清谁依据哪条规则把信号转为行动。沿同一对象区分获得分数、进入候选与实际接受处理。",
+      "sources": [
+        "corpus-04",
+        "corpus-06",
+        "edit-01",
+        "edit-04"
+      ]
+    },
+    "matched-resources": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "资源约束下先核对预算上限与实际用量，再比较处理对象的构成及遗漏。期望量与实测量分开表达，说明管理者能调整哪项配置。",
+      "sources": [
+        "edit-01",
+        "edit-02",
+        "edit-05"
+      ]
+    },
+    "two-implications": {
+      "genre": "hybrid",
+      "state": "active",
+      "text": "从同一发现分别推导理论与实践含义：它补充哪条关系或适用条件，决策者据此能改变哪项信息采集、筛选或分配动作。",
+      "sources": [
+        "corpus-03",
+        "edit-03",
+        "edit-04",
+        "edit-05"
+      ]
+    },
+    "task-and-metric": {
+      "genre": "algorithm",
+      "state": "active",
+      "text": "用具体输入与期望输出解释任务。排序交代比较单位和分数方向，分类说明阈值来源。评价鲁棒性时，在可比协议下报告条件变化带来的差异。",
+      "sources": [
+        "corpus-03",
+        "corpus-04",
+        "edit-02",
+        "edit-07"
+      ]
+    },
+    "reproducible-settings": {
+      "genre": "algorithm",
+      "state": "active",
+      "text": "实现段集中说明共同的输入、训练、调参与模型选择条件，在各比较处交代影响可比性的差别。保留复现要点，省去调试流水账。",
+      "sources": [
+        "edit-01",
+        "edit-02",
+        "edit-03"
       ]
     }
   }

@@ -35,3 +35,9 @@
 > The comparison links service density with the return on additional staffing, which gives managers a basis for choosing where to expand capacity. Therefore, the expansion decision can follow the distribution of demand across locations. In this case, the organization concentrates new resources in areas where additional staff can serve several nearby requests.
 
 中文行文同样先交代问题与作用机制，再推进判断。保留规范标题层级、构念名称和研究对象的称谓，使用具体的“选择、分配、调整、解释、比较”等动词。
+
+## 5. 用决策分歧解释指标
+
+一个容易统计的过程指标可能与决策者关心的结果指向不同选项。例如，按处理的申请份数安排人员，与按得到服务的家庭数安排人员，可能产生不同的优先次序。先解释两种指标各自服务的目标，再用一个具体对象说明哪条记录使选择发生了变化。
+
+讨论沿着原始线索、组织判断、行动调整三个环节推进。数据只覆盖申请与排班时，可以比较计划覆盖的家庭数。实际服务质量需要另外的结果数据。主题收窄后，检查标题、关键词及建议是否仍围绕本稿真正分析的对象。
