@@ -1,7 +1,7 @@
 {
   "author": "baseline",
   "label": "学术写作基线",
-  "revision": 4,
+  "revision": 5,
   "sources": {
     "source-01": {
       "kind": "instruction",
@@ -172,6 +172,16 @@
       "kind": "draft",
       "work": "revision-set-g",
       "locator": "修订组 G，任务形式化和实验设计的对应关系。"
+    },
+    "tex-style-request": {
+      "kind": "instruction",
+      "work": "manuscript-style",
+      "locator": "明确的排版要求：公式定界与编号、双列符号表、正文交叉引用及数字制引文的语境。"
+    },
+    "tex-layout-review": {
+      "kind": "note",
+      "work": "manuscript-style",
+      "locator": "对照既有稿件中的符号表头、分组与编号引用。表线样式随模板变化，仅作排版旁证。"
     }
   },
   "rules": {
@@ -299,7 +309,7 @@
     },
     "notation-table": {
       "genre": "all",
-      "state": "active",
+      "state": "retired",
       "text": "凡有形式化符号，实际制作符号表，覆盖符号、含义、类型或维度、取值域或单位及首次位置；与公式和首次定义保持一致。纯定性论文按实际术语组织，不虚构数学符号。",
       "sources": [
         "instruction-current",
@@ -709,6 +719,41 @@
         "edit-01",
         "edit-02",
         "edit-03"
+      ]
+    },
+    "math-environments": {
+      "genre": "all",
+      "state": "active",
+      "text": "LaTeX 行内符号和公式用 $...$。有编号行间公式用 \\begin{equation}...\\end{equation}，无编号用 \\begin{equation*}...\\end{equation*}。同一式多行时内嵌 aligned；各自需要编号的式子分别用 equation 并保留标签。",
+      "sources": [
+        "tex-style-request",
+        "tex-layout-review"
+      ]
+    },
+    "notation-pair": {
+      "genre": "all",
+      "state": "active",
+      "text": "有形式化符号时实际制作两列符号表，英文表头为 Notation 和 Description，中文为符号和含义。必要的维度、单位或范围并入含义或正文定义，不另设列。纯定性稿不虚构符号。",
+      "sources": [
+        "tex-style-request",
+        "tex-layout-review"
+      ]
+    },
+    "body-cross-references": {
+      "genre": "all",
+      "state": "active",
+      "text": "正文引用图、表、公式分别写 Fig.~\\ref{fig:key}、Table~\\ref{tab:key}、Eq.~\\eqref{eq:key}，呈现为 Fig. 1、Table 1、Eq. (1)。沿用有效标签，不写死编号，不重复加括号。",
+      "sources": [
+        "tex-style-request",
+        "tex-layout-review"
+      ]
+    },
+    "numeric-citation-role": {
+      "genre": "all",
+      "state": "active",
+      "text": "数字制引用按句法选择。只有明确承接文献结果以支撑后文时才用 Based on the results in Ref.~\\cite{key}, ...。句尾直接用 ...~\\cite{key}.，综述以作者为主语时用 Author et al.~\\cite{key} proposed ... 或能生成同样格式的模板命令，不批量添加 Ref.。",
+      "sources": [
+        "tex-style-request"
       ]
     }
   }

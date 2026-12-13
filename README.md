@@ -2,7 +2,9 @@
 
 一套可持续更新的匿名学术写作基线。先应用三类论文共同需要的初稿与语言习惯，再采用管理类、管理算法交叉类或算法类的研究组织方式，并叠加当前使用者自己的写作偏好。
 
-当前 baseline 版本为 **3.1.0**，包含 **34 条通用规则、21 条体裁规则**，以及对应指南、原创示例和个人学习流程。版本与内容范围见 [baseline 元数据](references/baseline.json)。
+当前 baseline 版本为 **3.2.0**，包含 **37 条通用规则、21 条体裁规则**，共 58 条生效规则。版本与内容范围见 [baseline 元数据](references/baseline.json)。
+
+3.2 统一了 [LaTeX 排版与引用](references/craft.md#tex-style)：行内用 `$...$`，行间用 `equation` 或 `equation*`，需要对齐时内嵌 `aligned`。符号表只设 `Notation` 与 `Description` 两列。英文正文引用用 `Fig. 1`、`Table 1` 和 `Eq. (1)`，数字制文献按语境区分 `Ref. [1]`、句尾 `[1]` 和 `Author et al. [1]`。见[可复用的源码示例](references/writing-examples.md#tex-examples)。
 
 3.1 新增 22 条写作规则。引言用同一情境中的两种判断说明研究动机，方法解释理论如何影响设计，结果区分预算、实际用量和决策后果。参见[贯穿引言、方法与讨论的英文示例](references/writing-examples.md#decision-example)。这些写法随技能提供，无需创建个人档案；只在相关章节和证据适用时采用。
 
@@ -135,6 +137,10 @@ python3 scripts/update.py sync writer-a --write
 ```
 
 受影响且继续采用的目标按实际报告加 `--reviewed-targets`；已经移除的目标先修订对应个人项。个人 `update` 不自动确认 baseline 变化，具体流程见个人更新指南。
+
+### 3.2 符号表升级
+
+原多列规则 `notation-table` 已停用，替代规则为 `notation-pair`。若 `status` 显示个人规则曾覆盖旧目标，请按[个人更新指南](references/update.md)处理该项，再运行 `sync`。未自行覆盖该规则的档案直接使用新版两列表格。
 
 ### 3.0 迁移说明
 

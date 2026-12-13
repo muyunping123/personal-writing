@@ -1,6 +1,6 @@
 # Writing examples
 
-以下均为独立编写的学术示例。方括号留给当前论文的具体问题、结果和引用；示例用于学习行文结构。实际起草时先读取 `craft.md`，再结合对应体裁文件。
+以下均为独立编写的学术示例。图、表、命题和公式的数字仅用于示意排版，正式稿用标签交叉引用。方括号留给当前论文的具体问题、结果和引用；示例用于学习行文结构。实际起草时先读取 `craft.md`，再结合对应体裁文件。
 
 ## 1. 通用：从决策情境走向研究问题
 
@@ -55,27 +55,83 @@
 
 摘要和正文分别完成首次定义。后续使用保持缩写一致；只出现一次的普通短语通常直接写全称。表图按目标期刊要求保持独立可读。
 
-## 6. 通用技术表达：公式、符号和作用
+<a id="tex-examples"></a>
 
-> The planner assigns a quantity to each location subject to a common budget. Specifically, the feasible allocation satisfies
->
-> \[
-> \sum_{i=1}^{n} c_i q_i \leq B,
-> \]
->
-> where \(q_i\) is the quantity assigned to location \(i\), \(c_i\) is its unit cost, and \(B\) is the available budget. This constraint couples the local choices through their use of the same financial resource, which makes the marginal value of an assignment depend on the remaining budget.
+## 6. 通用技术表达：公式、符号和引用
 
-**对应符号表：**
+以下各段可放入已加载 `amsmath` 的英文稿件。示例中的图标签和文献键是占位符，须对应实际图和已核对的条目。编号由模板生成。
 
-| Symbol | Type or unit | Meaning | First definition |
-| --- | --- | --- | --- |
-| \(n\) | Positive integer | Number of locations | Problem definition |
-| \(i\) | \(1,\ldots,n\) | Location index | Problem definition |
-| \(q_i\) | Nonnegative quantity | Allocation to location \(i\) | Allocation model |
-| \(c_i\) | Currency per unit | Unit cost at location \(i\) | Allocation model |
-| \(B\) | Currency | Total allocation budget | Allocation model |
+**单个编号式与行内变量。** 用 `equation` 表示稍后要引用的约束。标点随句子走，where 直接承接公式。
 
-符号表与正文就地定义配合使用。根据模型增加集合、向量维度、随机变量及估计量的定义，确保相同符号沿全文表示相同对象。
+```latex
+The planner allocates resources across $n$ locations under a common budget. A feasible allocation satisfies
+\begin{equation}
+\label{eq:budget}
+\sum_{i=1}^{n} c_i q_i \leq B,
+\end{equation}
+where $q_i$ denotes the quantity assigned to location $i$, $c_i$ is the corresponding unit cost, and $B$ is the total budget.
+```
+
+**多行共用一个编号。** 将相互关联的表达式放进 `aligned`。若两行在后文需要单独引用，则分别使用带标签的 `equation`。
+
+```latex
+We denote total expenditure by $C$ and the remaining budget by $R$. The two quantities satisfy
+\begin{equation}
+\label{eq:balance}
+\begin{aligned}
+C &= \sum_{i=1}^{n} c_i q_i, \\
+R &= B-C.
+\end{aligned}
+\end{equation}
+By Eq.~\eqref{eq:budget}, the balance $R$ in Eq.~\eqref{eq:balance} is nonnegative.
+```
+
+**无编号式。** 不需回指的中间计算用 `equation*`，不放 `\label`。
+
+```latex
+For example, if $B=100$ and $C=85$, the remaining budget is
+\begin{equation*}
+R=100-85=15.
+\end{equation*}
+```
+
+**对应符号表。** 只保留符号与含义两列。表线可按期刊模板调整，相关符号并列时含义顺序与符号一致。
+
+```latex
+Table~\ref{tab:notation} summarizes the notation used in the allocation model.
+\begin{table}[htbp]
+\centering
+\caption{Summary of the main notations}
+\label{tab:notation}
+\begin{tabular}{|c|l|}
+\hline
+Notation & \multicolumn{1}{c|}{Description} \\
+\hline
+$n$ & Number of locations \\
+\hline
+$i$ & Location index, $i=1,\ldots,n$ \\
+\hline
+$q_i, c_i$ & Quantity assigned to location $i$ and its unit cost \\
+\hline
+$B$ & Total budget \\
+\hline
+$C, R$ & Total expenditure and remaining budget \\
+\hline
+\end{tabular}
+\end{table}
+```
+
+**图与文献。** 以下三条引文分别演示论据过渡、普通句尾和作者叙述，供按语境选择。这里假设 `\cite` 仅产生数字方括号。若模板自动生成作者姓名，应去掉手写作者部分。
+
+```latex
+Fig.~\ref{fig:plan} illustrates how the planner allocates the available budget.
+
+Based on the results in Ref.~\cite{key}, we examine how a change in unit cost affects the allocation.
+
+The locations draw on a common budget~\cite{key}.
+
+Author et al.~\cite{key} proposed a rule for allocating resources across locations.
+```
 
 ## 7. 管理类：机制推演与行动含义
 
@@ -89,15 +145,15 @@
 
 > The manager must choose an allocation before all demand updates arrive, which makes the value of information depend on its timing. Therefore, we begin with a model of the update process and its effect on allocation cost. The resulting analysis identifies the information that changes the preferred allocation. We use this relationship to design an update rule, retaining the observations that influence the next decision. In particular, the rule prioritizes locations where a revised forecast changes the marginal value of capacity.
 
-> Table [number] reports the allocation cost under [evaluated conditions]. The proposed rule reduces cost by [supported amount] relative to [comparison], with the largest gain occurring when [observed condition]. This pattern is consistent with the role of the update component, which directs capacity toward locations whose demand has changed. At the operational level, the result identifies when a manager benefits from revising the plan during the service period.
+> Table 2 reports the allocation cost under [evaluated conditions]. The proposed rule reduces cost by [supported amount] relative to [comparison], with the largest gain occurring when [observed condition]. This pattern is consistent with the role of the update component, which directs capacity toward locations whose demand has changed. At the operational level, the result identifies when a manager benefits from revising the plan during the service period.
 
 该体裁将管理困难、理论分析、设计选择、实证问题和使用价值连成一条线。每个模块的作用能够接回前文提出的决策需要。
 
 ## 9. 算法类：目标、步骤和理论解释
 
-> We minimize the regularized objective over the feasible parameter set. Specifically, each iteration first computes the gradient at the current parameter vector and then projects the update onto the feasible set. The projection preserves feasibility, which allows the convergence analysis to follow the same sequence of iterates. Using the smoothness assumption stated in Proposition [number], we obtain the one-step decrease in Eq. [number]. Thus, summing this decrease yields the stated bound on the average stationarity measure.
+> We minimize the regularized objective over the feasible parameter set. Specifically, each iteration first computes the gradient at the current parameter vector and then projects the update onto the feasible set. The projection preserves feasibility, which allows the convergence analysis to follow the same sequence of iterates. Using the smoothness assumption stated in Proposition 1, we obtain the one-step decrease in Eq. (3). Thus, summing this decrease yields the stated bound on the average stationarity measure.
 
-> Figure [number] compares the optimization trajectories under the same computational budget. The proposed update reaches [supported objective value] after [observed computation], while [comparison] reaches [supported objective value]. In this case, the difference is concentrated in [observed phase], where the adaptive step size responds to [measured property]. This result connects the update mechanism to its observed computational behavior.
+> Fig. 2 compares the optimization trajectories under the same computational budget. The proposed update reaches [supported objective value] after [observed computation], while [comparison] reaches [supported objective value]. In this case, the difference is concentrated in [observed phase], where the adaptive step size responds to [measured property]. This result connects the update mechanism to its observed computational behavior.
 
 该体裁突出优化对象、数学条件、更新步骤、结论和计算表现。定理使用其实际证明的结论；实验段落围绕具体的比较问题组织。
 
